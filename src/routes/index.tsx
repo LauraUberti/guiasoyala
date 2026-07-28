@@ -1,24 +1,267 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroImg from "@/assets/hero.jpg";
+import handsImg from "@/assets/hands.jpg";
+import stillLifeImg from "@/assets/still-life.jpg";
+import textureImg from "@/assets/texture.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const WHATSAPP = "https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20das%20Guias%20Oyal%C3%A1";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Guias Oyalá — Guias e paramentas artesanais de axé" },
+      {
+        name: "description",
+        content:
+          "Guias, colares e paramentas feitos à mão com contas, madeira, barro e linho. Peças de fundamento para Umbanda e Candomblé, sob encomenda pelo WhatsApp.",
+      },
+      { property: "og:title", content: "Guias Oyalá — Guias e paramentas artesanais de axé" },
+      {
+        property: "og:description",
+        content:
+          "Peças de fundamento feitas à mão, uma a uma. Contas, madeira, barro e linho. Encomendas pelo WhatsApp.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function WhatsAppLink({
+  children,
+  variant = "solid",
+}: {
+  children: React.ReactNode;
+  variant?: "solid" | "ghost";
+}) {
+  const base =
+    "inline-flex items-center gap-3 px-8 py-4 text-[0.7rem] uppercase tracking-[0.28em] transition-colors duration-500";
+  const styles =
+    variant === "solid"
+      ? "bg-foreground text-background hover:bg-wood"
+      : "border border-border text-foreground hover:border-gold hover:text-wood";
+  return (
+    <a
+      href={WHATSAPP}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${base} ${styles}`}
+    >
+      {children}
+    </a>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-8 md:px-14">
+        <div className="min-w-0">
+          <span className="block font-display text-xl tracking-[0.18em] uppercase">Oyalá</span>
+          <span className="eyebrow mt-1 block">Guias de fundamento</span>
+        </div>
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 border-b border-gold pb-1 text-[0.65rem] uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          WhatsApp
+        </a>
+      </header>
+
+      <main>
+        {/* Hero */}
+        <section className="mx-auto max-w-[1400px] px-6 md:px-14">
+          <div className="grid items-end gap-12 pt-10 pb-24 md:grid-cols-12 md:pt-20 md:pb-36">
+            <div className="md:col-span-5">
+              <span className="rule-gold mb-10" />
+              <h1 className="font-display text-[2.75rem] leading-[1.05] md:text-[4.25rem]">
+                Guias feitas
+                <br />
+                à mão, conta
+                <br />
+                <em className="italic text-wood">por conta.</em>
+              </h1>
+              <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Peças de fundamento nascidas do encontro entre a tradição de terreiro e o ofício
+                artesanal brasileiro. Contas, madeira, barro, linho e ferro — matéria bruta
+                trabalhada com respeito e paciência.
+              </p>
+              <div className="mt-12">
+                <WhatsAppLink>Falar pelo WhatsApp</WhatsAppLink>
+              </div>
+            </div>
+            <div className="md:col-span-7">
+              <img
+                src={heroImg}
+                alt="Guias de contas artesanais repousando sobre linho cru e madeira envelhecida"
+                width={1600}
+                height={1200}
+                className="w-full object-cover md:aspect-[4/3]"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Manifesto */}
+        <section className="border-t border-border">
+          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
+            <div className="grid gap-12 md:grid-cols-12">
+              <div className="md:col-span-4">
+                <span className="eyebrow">A marca</span>
+              </div>
+              <div className="md:col-span-8">
+                <p className="font-display text-2xl leading-[1.45] md:text-[2.1rem]">
+                  Cada guia é feita para uma pessoa, um caminho, um assentamento. Não há duas
+                  iguais — porque não há dois axés iguais.
+                </p>
+                <p className="mt-10 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  O trabalho começa na escolha da matéria: a conta que tem o tom certo, a madeira
+                  que já viveu, o barro que ainda guarda o cheiro da terra. Depois vem o tempo — o
+                  fio passado com calma, o nó firme, a vela acesa ao lado da bancada. É um ofício
+                  antigo, feito sem pressa, com a mão de quem aprendeu ouvindo os mais velhos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Craft split */}
+        <section className="border-t border-border">
+          <div className="grid md:grid-cols-2">
+            <img
+              src={handsImg}
+              alt="Mãos enfiando contas em um fio de algodão sobre bancada de madeira"
+              width={1200}
+              height={1504}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <div className="flex items-center px-6 py-20 md:px-16 md:py-32">
+              <div className="max-w-md">
+                <span className="eyebrow">O ofício</span>
+                <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.6rem]">
+                  Feito uma a uma,
+                  <br />
+                  na bancada
+                </h2>
+                <dl className="mt-12 space-y-8">
+                  {[
+                    {
+                      t: "Matéria natural",
+                      d: "Contas, sementes, madeira, barro e ferro. Firmezas em linho e algodão cru.",
+                    },
+                    {
+                      t: "Sob encomenda",
+                      d: "Cada peça é conversada antes de nascer: orixá, fundamento, medida e cor.",
+                    },
+                    {
+                      t: "Acabamento firme",
+                      d: "Fios reforçados, nós conferidos um a um, para durar anos de uso e giras.",
+                    },
+                  ].map((item) => (
+                    <div key={item.t} className="border-t border-border pt-5">
+                      <dt className="text-sm tracking-wide text-foreground">{item.t}</dt>
+                      <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {item.d}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Peças */}
+        <section className="border-t border-border">
+          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
+            <span className="eyebrow">As peças</span>
+            <div className="mt-14 grid gap-14 md:grid-cols-3">
+              {[
+                {
+                  n: "01",
+                  t: "Guias e colares",
+                  d: "Guias de orixá, colares de fundamento e brajás montados sob consulta.",
+                },
+                {
+                  n: "02",
+                  t: "Firmezas e paramentas",
+                  d: "Pulseiras, mocãs, contra-eguns e peças de uso ritual em fibra natural.",
+                },
+                {
+                  n: "03",
+                  t: "Encomendas de terreiro",
+                  d: "Conjuntos para casa, iniciação e obrigações, feitos com o dirigente.",
+                },
+              ].map((p) => (
+                <article key={p.n} className="border-t border-border pt-6">
+                  <span className="font-display text-sm text-gold">{p.n}</span>
+                  <h3 className="mt-4 font-display text-2xl">{p.t}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.d}</p>
+                </article>
+              ))}
+            </div>
+            <img
+              src={stillLifeImg}
+              alt="Vela branca, cumbuca de barro, chave de ferro e folhas verdes sobre pano de linho"
+              width={1408}
+              height={1008}
+              loading="lazy"
+              className="mt-20 w-full object-cover md:aspect-[21/9]"
+            />
+          </div>
+        </section>
+
+        {/* Palavra */}
+        <section className="border-t border-border">
+          <div className="mx-auto max-w-3xl px-6 py-28 text-center md:py-40">
+            <span className="rule-gold mx-auto mb-10" />
+            <blockquote className="font-display text-2xl leading-[1.5] italic md:text-[2.15rem]">
+              “Tudo que é feito com a mão carrega a intenção de quem fez. Por isso a gente reza
+              antes de começar.”
+            </blockquote>
+            <p className="eyebrow mt-8">Oficina Oyalá</p>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="relative border-t border-border">
+          <img
+            src={textureImg}
+            alt="Textura de fibra trançada em linho sobre madeira escura"
+            width={1400}
+            height={900}
+            loading="lazy"
+            className="h-64 w-full object-cover md:h-[26rem]"
+          />
+          <div className="mx-auto max-w-[1400px] px-6 py-24 text-center md:px-14 md:py-32">
+            <span className="eyebrow">Encomendas</span>
+            <h2 className="mx-auto mt-6 max-w-2xl font-display text-3xl leading-tight md:text-[3rem]">
+              A conversa começa no WhatsApp
+            </h2>
+            <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
+              Conte o fundamento, o orixá e o uso da peça. A partir daí desenhamos juntos a sua
+              guia — prazo, materiais e valores são combinados na conversa.
+            </p>
+            <div className="mt-12 flex flex-wrap justify-center gap-4">
+              <WhatsAppLink>Encomendar pelo WhatsApp</WhatsAppLink>
+              <WhatsAppLink variant="ghost">Tirar uma dúvida</WhatsAppLink>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-border">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-10 md:px-14">
+          <span className="min-w-0 truncate font-display text-lg tracking-[0.18em] uppercase">
+            Oyalá
+          </span>
+          <span className="eyebrow shrink-0">Artesanato de axé · Brasil</span>
+        </div>
+      </footer>
     </div>
   );
 }
