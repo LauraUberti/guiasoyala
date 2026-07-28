@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import heroImg from "@/assets/hero.jpg";
 import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
@@ -53,10 +54,90 @@ function WhatsAppLink({
   );
 }
 
+function HeroSection() {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [offset, setOffset] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setOffset(Math.min(window.scrollY, window.innerHeight) * 0.18);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          ref={imgRef}
+          src={heroImg}
+          alt="Guias de contas artesanais repousando sobre linho cru e madeira envelhecida"
+          width={1600}
+          height={1200}
+          className="veil-out h-[122%] w-full object-cover will-change-transform"
+          style={{ transform: `translate3d(0, ${offset}px, 0)` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/25 md:to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/90 to-transparent" />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-[1400px] px-6 py-28 md:px-14">
+        <div className="max-w-xl">
+          <span
+            className="rule-gold rule-grow mb-10"
+            style={{ animationDelay: "150ms" }}
+          />
+          <h1
+            className="rise-in font-display text-[3rem] leading-[1.02] md:text-[5.5rem]"
+            style={{ animationDelay: "250ms" }}
+          >
+            Guias Oyalá
+          </h1>
+          <p
+            className="rise-in mt-8 max-w-md text-base leading-relaxed text-muted-foreground"
+            style={{ animationDelay: "450ms" }}
+          >
+            Guias artesanais produzidas sob encomenda, respeitando tradição, ancestralidade e
+            propósito.
+          </p>
+          <div
+            className="rise-in mt-12 flex flex-wrap gap-4"
+            style={{ animationDelay: "650ms" }}
+          >
+            <WhatsAppLink>Solicitar pelo WhatsApp</WhatsAppLink>
+            <a
+              href="#colecao"
+              className="inline-flex items-center gap-3 border border-border px-8 py-4 text-[0.7rem] uppercase tracking-[0.28em] transition-colors duration-500 hover:border-gold hover:text-wood"
+            >
+              Conhecer a coleção
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <span
+        className="rise-in eyebrow absolute bottom-8 left-6 md:left-14"
+        style={{ animationDelay: "900ms" }}
+      >
+        Role para descer
+      </span>
+    </section>
+  );
+}
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-8 md:px-14">
+      <header className="absolute inset-x-0 top-0 z-10 mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-8 md:px-14">
         <div className="min-w-0">
           <span className="block font-display text-xl tracking-[0.18em] uppercase">Oyalá</span>
           <span className="eyebrow mt-1 block">Guias de fundamento</span>
@@ -72,38 +153,7 @@ function Index() {
       </header>
 
       <main>
-        {/* Hero */}
-        <section className="mx-auto max-w-[1400px] px-6 md:px-14">
-          <div className="grid items-end gap-12 pt-10 pb-24 md:grid-cols-12 md:pt-20 md:pb-36">
-            <div className="md:col-span-5">
-              <span className="rule-gold mb-10" />
-              <h1 className="font-display text-[2.75rem] leading-[1.05] md:text-[4.25rem]">
-                Guias feitas
-                <br />
-                à mão, conta
-                <br />
-                <em className="italic text-wood">por conta.</em>
-              </h1>
-              <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Peças de fundamento nascidas do encontro entre a tradição de terreiro e o ofício
-                artesanal brasileiro. Contas, madeira, barro, linho e ferro — matéria bruta
-                trabalhada com respeito e paciência.
-              </p>
-              <div className="mt-12">
-                <WhatsAppLink>Falar pelo WhatsApp</WhatsAppLink>
-              </div>
-            </div>
-            <div className="md:col-span-7">
-              <img
-                src={heroImg}
-                alt="Guias de contas artesanais repousando sobre linho cru e madeira envelhecida"
-                width={1600}
-                height={1200}
-                className="w-full object-cover md:aspect-[4/3]"
-              />
-            </div>
-          </div>
-        </section>
+        <HeroSection />
 
         {/* Manifesto */}
         <section className="border-t border-border">
@@ -176,7 +226,7 @@ function Index() {
         </section>
 
         {/* Peças */}
-        <section className="border-t border-border">
+        <section id="colecao" className="scroll-mt-16 border-t border-border">
           <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
             <span className="eyebrow">As peças</span>
             <div className="mt-14 grid gap-14 md:grid-cols-3">
