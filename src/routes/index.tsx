@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { Sparkles, MessageCircle, HandHeart, Package } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
@@ -409,6 +410,58 @@ function Index() {
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Como funciona */}
+        <section className="border-t border-border">
+          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
+            <div className="mb-16 max-w-2xl">
+              <span className="eyebrow">Como funciona</span>
+              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.8rem]">
+                Do desejo à entrega
+              </h2>
+            </div>
+
+            <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  n: "01",
+                  title: "Escolha sua guia",
+                  desc: "Veja a galeria e sinta qual peça conversa com o seu caminho.",
+                  Icon: Sparkles,
+                },
+                {
+                  n: "02",
+                  title: "Converse conosco pelo WhatsApp",
+                  desc: "Conte o fundamento, o orixá e o uso — combinamos materiais e medida.",
+                  Icon: MessageCircle,
+                },
+                {
+                  n: "03",
+                  title: "Produção artesanal",
+                  desc: "A peça é montada à mão, conta por conta, no tempo que ela pede.",
+                  Icon: HandHeart,
+                },
+                {
+                  n: "04",
+                  title: "Envio para todo o Brasil",
+                  desc: "Embalamos com cuidado e despachamos para qualquer estado.",
+                  Icon: Package,
+                },
+              ].map((step) => (
+                <li key={step.n} className="group relative flex flex-col">
+                  <span className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-full border border-border text-wood transition-colors duration-500 group-hover:border-gold">
+                    <step.Icon size={26} strokeWidth={1.25} />
+                  </span>
+                  <span className="font-display text-sm text-gold">{step.n}</span>
+                  <h3 className="mt-4 font-display text-xl leading-snug">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {step.desc}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
