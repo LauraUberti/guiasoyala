@@ -141,6 +141,95 @@ function HeroSection() {
   );
 }
 
+type Product = {
+  id: string;
+  name: string;
+  desc: string;
+  price: string;
+  img: string;
+};
+
+const PRODUCTS: Product[] = [
+  {
+    id: "oxossi",
+    name: "Guia de Oxóssi",
+    desc: "Contas verdes e miçangas de madeira entalhada, montadas em fio de algodão cru.",
+    price: "a partir de R$ 280",
+    img: prodOxossi,
+  },
+  {
+    id: "ogum",
+    name: "Guia de Ogum",
+    desc: "Contas azul-aço e pequenos fechos de ferro forjado à mão.",
+    price: "a partir de R$ 240",
+    img: prodOgum,
+  },
+  {
+    id: "oxum",
+    name: "Guia de Oxum",
+    desc: "Contas dourado-envelhecido e sementes naturais, tom mel e ouro velho.",
+    price: "a partir de R$ 320",
+    img: prodOxum,
+  },
+  {
+    id: "iansa",
+    name: "Guia de Iansã",
+    desc: "Contas terracota e búzios, firmeza avermelhada de pemba e barro.",
+    price: "a partir de R$ 300",
+    img: prodIansa,
+  },
+  {
+    id: "xango",
+    name: "Brajá de Xangô",
+    desc: "Pulseira de contas vermelhas e brancas, fios reforçados para o giro.",
+    price: "a partir de R$ 260",
+    img: prodXango,
+  },
+  {
+    id: "pretos",
+    name: "Guia de Pretos-Velhos",
+    desc: "Contas pretas e brancas opacas com contas de madeira clara.",
+    price: "a partir de R$ 220",
+    img: prodPretos,
+  },
+];
+
+function ProductCard({ product }: { product: Product }) {
+  const wa = `${WHATSAPP}%20%E2%80%94%20${encodeURIComponent(product.name)}`;
+  return (
+    <article className="group flex flex-col">
+      <div className="relative overflow-hidden bg-[var(--color-clay)]/20">
+        <img
+          src={product.img}
+          alt={product.name}
+          width={900}
+          height={1100}
+          loading="lazy"
+          className="aspect-[4/5] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+        />
+        <span className="absolute left-4 top-4 bg-background/85 px-3 py-1 font-display text-[0.65rem] tracking-[0.2em] text-wood backdrop-blur-sm">
+          {product.id.toUpperCase()}
+        </span>
+      </div>
+      <div className="mt-6 flex flex-1 flex-col">
+        <h3 className="font-display text-xl leading-snug">{product.name}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.desc}</p>
+        <div className="mt-4 flex items-baseline gap-3 border-t border-border pt-4">
+          <span className="eyebrow text-gold">{product.price}</span>
+        </div>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex w-full items-center justify-center gap-3 border border-border px-6 py-4 text-[0.68rem] uppercase tracking-[0.28em] text-foreground transition-colors duration-500 hover:border-gold hover:bg-foreground hover:text-background"
+        >
+          Solicitar no WhatsApp
+        </a>
+      </div>
+    </article>
+  );
+}
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
