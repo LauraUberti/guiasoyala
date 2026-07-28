@@ -4,6 +4,7 @@ import heroImg from "@/assets/hero.jpg";
 import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
 import textureImg from "@/assets/texture.jpg";
+import essenceImg from "@/assets/essence.jpg";
 
 const WHATSAPP = "https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20das%20Guias%20Oyal%C3%A1";
 
