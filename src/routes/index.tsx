@@ -450,7 +450,7 @@ function Index() {
                   Icon: Package,
                 },
               ].map((step) => (
-                <li key={step.n} className="relative flex flex-col">
+                <li key={step.n} className="group relative flex flex-col">
                   <span className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-full border border-border text-wood transition-colors duration-500 group-hover:border-gold">
                     <step.Icon size={26} strokeWidth={1.25} />
                   </span>
