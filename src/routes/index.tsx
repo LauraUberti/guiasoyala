@@ -5,6 +5,12 @@ import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
 import textureImg from "@/assets/texture.jpg";
 import essenceImg from "@/assets/essence.jpg";
+import prodOxossi from "@/assets/prod-oxossi.jpg";
+import prodOgum from "@/assets/prod-ogum.jpg";
+import prodOxum from "@/assets/prod-oxum.jpg";
+import prodIansa from "@/assets/prod-iansa.jpg";
+import prodXango from "@/assets/prod-xango.jpg";
+import prodPretos from "@/assets/prod-pretos.jpg";
 
 const WHATSAPP = "https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20das%20Guias%20Oyal%C3%A1";
 
