@@ -4,6 +4,7 @@ import heroImg from "@/assets/hero.jpg";
 import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
 import textureImg from "@/assets/texture.jpg";
+import essenceImg from "@/assets/essence.jpg";
 
 const WHATSAPP = "https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20das%20Guias%20Oyal%C3%A1";
 
@@ -175,6 +176,35 @@ function Index() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Nossa Essência */}
+        <section className="border-t border-border">
+          <div className="grid md:grid-cols-2">
+            <div className="flex items-center px-6 py-20 md:order-1 md:px-16 md:py-32">
+              <div className="max-w-md">
+                <span className="eyebrow">Nossa essência</span>
+                <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.6rem]">
+                  Ancestralidade
+                  <br />
+                  em cada detalhe
+                </h2>
+                <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+                  Cada guia é produzida manualmente, respeitando fundamentos, simbolismos e
+                  tradições. Não produzimos apenas acessórios. Produzimos peças carregadas de
+                  significado, beleza e respeito às religiões de matriz africana.
+                </p>
+              </div>
+            </div>
+            <img
+              src={essenceImg}
+              alt="Guia artesanal de contas repousando sobre tecido de linho cru"
+              width={1200}
+              height={1504}
+              loading="lazy"
+              className="h-full w-full object-cover md:order-2"
+            />
           </div>
         </section>
 
