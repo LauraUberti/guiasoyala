@@ -5,6 +5,12 @@ import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
 import textureImg from "@/assets/texture.jpg";
 import essenceImg from "@/assets/essence.jpg";
+import prodOxossi from "@/assets/prod-oxossi.jpg";
+import prodOgum from "@/assets/prod-ogum.jpg";
+import prodOxum from "@/assets/prod-oxum.jpg";
+import prodIansa from "@/assets/prod-iansa.jpg";
+import prodXango from "@/assets/prod-xango.jpg";
+import prodPretos from "@/assets/prod-pretos.jpg";
 
 const WHATSAPP = "https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20das%20Guias%20Oyal%C3%A1";
 
@@ -132,6 +138,95 @@ function HeroSection() {
         Role para descer
       </span>
     </section>
+  );
+}
+
+type Product = {
+  id: string;
+  name: string;
+  desc: string;
+  price: string;
+  img: string;
+};
+
+const PRODUCTS: Product[] = [
+  {
+    id: "oxossi",
+    name: "Guia de Oxóssi",
+    desc: "Contas verdes e miçangas de madeira entalhada, montadas em fio de algodão cru.",
+    price: "a partir de R$ 280",
+    img: prodOxossi,
+  },
+  {
+    id: "ogum",
+    name: "Guia de Ogum",
+    desc: "Contas azul-aço e pequenos fechos de ferro forjado à mão.",
+    price: "a partir de R$ 240",
+    img: prodOgum,
+  },
+  {
+    id: "oxum",
+    name: "Guia de Oxum",
+    desc: "Contas dourado-envelhecido e sementes naturais, tom mel e ouro velho.",
+    price: "a partir de R$ 320",
+    img: prodOxum,
+  },
+  {
+    id: "iansa",
+    name: "Guia de Iansã",
+    desc: "Contas terracota e búzios, firmeza avermelhada de pemba e barro.",
+    price: "a partir de R$ 300",
+    img: prodIansa,
+  },
+  {
+    id: "xango",
+    name: "Brajá de Xangô",
+    desc: "Pulseira de contas vermelhas e brancas, fios reforçados para o giro.",
+    price: "a partir de R$ 260",
+    img: prodXango,
+  },
+  {
+    id: "pretos",
+    name: "Guia de Pretos-Velhos",
+    desc: "Contas pretas e brancas opacas com contas de madeira clara.",
+    price: "a partir de R$ 220",
+    img: prodPretos,
+  },
+];
+
+function ProductCard({ product }: { product: Product }) {
+  const wa = `${WHATSAPP}%20%E2%80%94%20${encodeURIComponent(product.name)}`;
+  return (
+    <article className="group flex flex-col">
+      <div className="relative overflow-hidden bg-[var(--color-clay)]/20">
+        <img
+          src={product.img}
+          alt={product.name}
+          width={900}
+          height={1100}
+          loading="lazy"
+          className="aspect-[4/5] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+        />
+        <span className="absolute left-4 top-4 bg-background/85 px-3 py-1 font-display text-[0.65rem] tracking-[0.2em] text-wood backdrop-blur-sm">
+          {product.id.toUpperCase()}
+        </span>
+      </div>
+      <div className="mt-6 flex flex-1 flex-col">
+        <h3 className="font-display text-xl leading-snug">{product.name}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.desc}</p>
+        <div className="mt-4 flex items-baseline gap-3 border-t border-border pt-4">
+          <span className="eyebrow text-gold">{product.price}</span>
+        </div>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex w-full items-center justify-center gap-3 border border-border px-6 py-4 text-[0.68rem] uppercase tracking-[0.28em] text-foreground transition-colors duration-500 hover:border-gold hover:bg-foreground hover:text-background"
+        >
+          Solicitar no WhatsApp
+        </a>
+      </div>
+    </article>
   );
 }
 
@@ -292,6 +387,28 @@ function Index() {
               loading="lazy"
               className="mt-20 w-full object-cover md:aspect-[21/9]"
             />
+          </div>
+        </section>
+
+        {/* Galeria */}
+        <section id="galeria" className="scroll-mt-16 border-t border-border bg-background">
+          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
+            <div className="mb-16 max-w-2xl">
+              <span className="eyebrow">Galeria</span>
+              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.8rem]">
+                Peças de fundamento
+              </h2>
+              <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                Uma seleção de guias e paramentas produzidas sob encomenda. Cada peça é montada
+                após a conversa — o valor final varia conforme materiais e medida.
+              </p>
+            </div>
+
+            <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {PRODUCTS.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
           </div>
         </section>
 
