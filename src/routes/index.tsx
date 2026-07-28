@@ -87,6 +87,7 @@ function HeroSection() {
           style={{ transform: `translate3d(0, ${offset}px, 0)` }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/25 md:to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/90 to-transparent" />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1400px] px-6 py-28 md:px-14">
