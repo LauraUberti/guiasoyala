@@ -396,19 +396,102 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
-function FaqItem({ q, a }: { q: string; a: string }) {
+function Stars({ count }: { count: number }) {
   return (
-    <details className="group border-b border-border py-6">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-        <span className="font-display text-xl leading-snug md:text-2xl">{q}</span>
-        <Plus
-          size={18}
-          strokeWidth={1.25}
-          className="shrink-0 text-terracota transition-transform duration-500 group-open:rotate-45"
+    <span className="flex items-center gap-1" aria-label={`${count} de 5 estrelas`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star
+          key={i}
+          size={12}
+          strokeWidth={1}
+          className={i < count ? "fill-terracota text-terracota" : "text-border"}
         />
-      </summary>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">{a}</p>
-    </details>
+      ))}
+    </span>
+  );
+}
+
+type Review = (typeof REVIEWS)[number];
+
+function ReviewCard({ r }: { r: Review }) {
+  return (
+    <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-sm soft-card p-8 sm:w-[23rem]">
+      <Stars count={r.stars} />
+      <blockquote className="mt-6 flex-1 font-display text-lg leading-[1.6] italic">
+        “{r.text}”
+      </blockquote>
+      <figcaption className="mt-8 flex items-center gap-4 border-t border-border pt-5">
+        <img
+          src={r.photo}
+          alt={`Retrato de ${r.name}`}
+          width={512}
+          height={512}
+          loading="lazy"
+          className="h-11 w-11 rounded-full object-cover"
+        />
+        <span className="leading-tight">
+          <span className="block text-sm text-foreground">{r.name}</span>
+          <span className="eyebrow mt-1 block text-[0.58rem]">{r.place}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ReviewMarquee() {
+  return (
+    <div className="marquee-pause marquee-mask overflow-hidden">
+      <div className="marquee-track gap-8 py-2">
+        {[...REVIEWS, ...REVIEWS].map((r, i) => (
+          <ReviewCard key={`${r.name}-${i}`} r={r} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+  return (
+    <div className="border-b border-border">
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
+        >
+          <span className="font-display text-xl leading-snug md:text-2xl">{q}</span>
+          <Plus
+            size={18}
+            strokeWidth={1.25}
+            className={`shrink-0 text-terracota transition-transform duration-500 ${open ? "rotate-45" : ""}`}
+          />
+        </button>
+      </h3>
+      <div
+        className="grid transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{ gridTemplateRows: open ? "1fr" : "0fr", opacity: open ? 1 : 0 }}
+      >
+        <div className="overflow-hidden">
+          <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted-foreground">{a}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FloatingWhatsApp() {
+  return (
+    <a
+      href={WHATSAPP}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Falar no WhatsApp: +55 54 99639-5035"
+      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-3 rounded-full bg-bordo px-5 py-4 text-background shadow-[0_18px_40px_-16px_var(--bordo)] transition-colors duration-500 hover:bg-terracota"
+    >
+      <MessageCircle size={20} strokeWidth={1.4} />
+      <span className="hidden text-[0.62rem] uppercase tracking-[0.26em] sm:inline">WhatsApp</span>
+    </a>
   );
 }
 
