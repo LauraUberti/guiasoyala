@@ -498,6 +498,7 @@ function FloatingWhatsApp() {
 /* ---------------- page ---------------- */
 
 function Index() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
