@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Collection } from "@/components/collection";
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, MessageCircle, HandHeart, Package, Plus, Star, Instagram } from "lucide-react";
 import heroImg from "@/assets/hero-new.jpg";
@@ -6,12 +7,6 @@ import logoImg from "@/assets/logo.png";
 import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
 import essenceImg from "@/assets/essence.jpg";
-import prodOxossi from "@/assets/prod-oxossi.jpg";
-import prodOgum from "@/assets/prod-ogum.jpg";
-import prodOxum from "@/assets/prod-oxum.jpg";
-import prodIansa from "@/assets/prod-iansa.jpg";
-import prodXango from "@/assets/prod-xango.jpg";
-import prodPretos from "@/assets/prod-pretos.jpg";
 import av1 from "@/assets/av-1.jpg";
 import av2 from "@/assets/av-2.jpg";
 import av3 from "@/assets/av-3.jpg";
@@ -241,53 +236,6 @@ function HeroSection() {
 
 /* ---------------- data ---------------- */
 
-type Product = { id: string; name: string; desc: string; price: string; img: string };
-
-const PRODUCTS: Product[] = [
-  {
-    id: "oxossi",
-    name: "Guia de Oxóssi",
-    desc: "Miçangas verdes e contas de madeira entalhada em fio de algodão cru.",
-    price: "a partir de R$ 280",
-    img: prodOxossi,
-  },
-  {
-    id: "ogum",
-    name: "Guia de Ogum",
-    desc: "Contas azul-aço com pequenos fechos de ferro forjado à mão.",
-    price: "a partir de R$ 240",
-    img: prodOgum,
-  },
-  {
-    id: "oxum",
-    name: "Guia de Oxum",
-    desc: "Miçangas em tom mel e sementes naturais, acabamento em bronze envelhecido.",
-    price: "a partir de R$ 320",
-    img: prodOxum,
-  },
-  {
-    id: "iansa",
-    name: "Guia de Iansã",
-    desc: "Contas terracota e búzios, firmeza avermelhada de pemba e barro.",
-    price: "a partir de R$ 300",
-    img: prodIansa,
-  },
-  {
-    id: "xango",
-    name: "Brajá de Xangô",
-    desc: "Pulseira de contas vermelhas e brancas, fios reforçados para o giro.",
-    price: "a partir de R$ 260",
-    img: prodXango,
-  },
-  {
-    id: "pretos",
-    name: "Guia de Pretos-Velhos",
-    desc: "Contas pretas e brancas opacas com miçangas de madeira clara.",
-    price: "a partir de R$ 220",
-    img: prodPretos,
-  },
-];
-
 const STEPS = [
   { n: "01", title: "Escolha sua guia", desc: "Veja a coleção e sinta qual peça conversa com o seu caminho.", Icon: Sparkles },
   { n: "02", title: "Converse pelo WhatsApp", desc: "Conte o fundamento, o orixá e o uso — combinamos materiais e medida.", Icon: MessageCircle },
@@ -364,37 +312,6 @@ const FAQ = [
 ];
 
 /* ---------------- cards ---------------- */
-
-function ProductCard({ product }: { product: Product }) {
-  const wa = `${WHATSAPP}?text=${encodeURIComponent(`Olá! Tenho interesse na ${product.name}.`)}`;
-  return (
-    <article className="group flex flex-col overflow-hidden rounded-sm soft-card transition-shadow duration-700 hover:shadow-[0_28px_70px_-34px_var(--bordo)]">
-      <div className="relative overflow-hidden">
-        <img
-          src={product.img}
-          alt={product.name}
-          width={900}
-          height={1100}
-          loading="lazy"
-          className="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.06]"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-7">
-        <h3 className="font-display text-2xl leading-snug">{product.name}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.desc}</p>
-        <span className="eyebrow mt-6 block text-terracota">{product.price}</span>
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-sm border border-border px-6 py-4 text-[0.66rem] uppercase tracking-[0.26em] transition-colors duration-500 hover:border-bordo hover:bg-bordo hover:text-background"
-        >
-          Solicitar no WhatsApp
-        </a>
-      </div>
-    </article>
-  );
-}
 
 function Stars({ count }: { count: number }) {
   return (
@@ -537,28 +454,7 @@ function Index() {
         </section>
 
         {/* Coleção */}
-        <section id="colecao" className="scroll-mt-24 border-t border-border">
-          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
-            <Reveal className="mb-16 max-w-2xl">
-              <span className="eyebrow">Coleção</span>
-              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
-                Peças de fundamento
-              </h2>
-              <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                Uma seleção de guias e paramentas produzidas sob encomenda. O valor final varia
-                conforme materiais e medida.
-              </p>
-            </Reveal>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {PRODUCTS.map((p, i) => (
-                <Reveal key={p.id} delay={(i % 3) * 120}>
-                  <ProductCard product={p} />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Collection />
 
         {/* O ofício */}
         <section className="border-t border-border">
