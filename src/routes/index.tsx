@@ -623,29 +623,16 @@ function Index() {
 
         {/* Avaliações */}
         <section id="avaliacoes" className="scroll-mt-24 border-t border-border bg-secondary/40">
-          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
-            <Reveal className="mb-16 max-w-2xl">
-              <span className="eyebrow">Avaliações</span>
-              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
-                Quem já recebeu a sua
-              </h2>
-            </Reveal>
-            <div className="grid gap-8 md:grid-cols-3">
-              {REVIEWS.map((r, i) => (
-                <Reveal key={r.name} delay={i * 120}>
-                  <figure className="flex h-full flex-col rounded-sm soft-card p-8">
-                    <span className="rule-gold" />
-                    <blockquote className="mt-6 font-display text-xl leading-[1.5] italic">
-                      “{r.text}”
-                    </blockquote>
-                    <figcaption className="mt-8 border-t border-border pt-5">
-                      <span className="block text-sm text-foreground">{r.name}</span>
-                      <span className="eyebrow mt-1 block text-[0.6rem]">{r.place}</span>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
+          <div className="py-24 md:py-36">
+            <div className="mx-auto mb-16 max-w-[1400px] px-6 md:px-14">
+              <Reveal className="max-w-2xl">
+                <span className="eyebrow">Avaliações</span>
+                <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
+                  Quem já recebeu nossas guias
+                </h2>
+              </Reveal>
             </div>
+            <ReviewMarquee />
           </div>
         </section>
 
