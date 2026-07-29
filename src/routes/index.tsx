@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Sparkles, MessageCircle, HandHeart, Package, Plus } from "lucide-react";
+import { Sparkles, MessageCircle, HandHeart, Package, Plus, Star, Instagram } from "lucide-react";
 import heroImg from "@/assets/hero-new.jpg";
 import logoImg from "@/assets/logo.png";
 import handsImg from "@/assets/hands.jpg";
@@ -12,8 +12,15 @@ import prodOxum from "@/assets/prod-oxum.jpg";
 import prodIansa from "@/assets/prod-iansa.jpg";
 import prodXango from "@/assets/prod-xango.jpg";
 import prodPretos from "@/assets/prod-pretos.jpg";
+import av1 from "@/assets/av-1.jpg";
+import av2 from "@/assets/av-2.jpg";
+import av3 from "@/assets/av-3.jpg";
+import av4 from "@/assets/av-4.jpg";
+import av5 from "@/assets/av-5.jpg";
+import av6 from "@/assets/av-6.jpg";
 
 const WHATSAPP = "https://wa.me/5554996395035";
+const INSTAGRAM = "https://instagram.com/guiasoyala";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -293,39 +300,66 @@ const REVIEWS = [
     text: "Recebi minha guia de Oxum e me emocionei. Dá para sentir o cuidado em cada miçanga — o acabamento é impecável.",
     name: "Marina A.",
     place: "Porto Alegre, RS",
+    photo: av1,
+    stars: 5,
   },
   {
     text: "Atendimento respeitoso do início ao fim. Conversaram comigo sobre o fundamento antes de montar a peça.",
     name: "Pai Rodrigo de Ogum",
     place: "Caxias do Sul, RS",
+    photo: av2,
+    stars: 5,
   },
   {
     text: "Uso nas giras há mais de um ano e continua firme. Trabalho artesanal de altíssimo padrão.",
     name: "Juliana S.",
     place: "Curitiba, PR",
+    photo: av3,
+    stars: 5,
+  },
+  {
+    text: "Encomendei o conjunto de iniciação da minha filha de santo. Chegou no prazo, embalado com muito zelo.",
+    name: "Mãe Célia de Oxalá",
+    place: "Salvador, BA",
+    photo: av4,
+    stars: 5,
+  },
+  {
+    text: "Personalizamos as cores junto com o dirigente da casa. O resultado ficou exatamente como pedimos.",
+    name: "Diego M.",
+    place: "Florianópolis, SC",
+    photo: av5,
+    stars: 5,
+  },
+  {
+    text: "A qualidade das contas e a firmeza do fio se destacam. Já é a terceira guia que encomendo.",
+    name: "Ana Beatriz R.",
+    place: "Belo Horizonte, MG",
+    photo: av6,
+    stars: 4,
   },
 ];
 
 const FAQ = [
   {
-    q: "Como faço meu pedido?",
-    a: "Todo o atendimento é feito pelo WhatsApp. Você conta o orixá, o fundamento e a medida desejada, e montamos a peça sob encomenda.",
+    q: "As guias são produzidas manualmente?",
+    a: "Sim. Cada peça é montada à mão, miçanga por miçanga, na bancada — sem produção em série. Os nós e fechos são conferidos um a um antes do envio.",
   },
   {
-    q: "Qual é o prazo de produção?",
-    a: "Em média de 7 a 15 dias, dependendo dos materiais e da complexidade da peça. O prazo exato é combinado na conversa.",
+    q: "É possível personalizar?",
+    a: "Sim. Trabalhamos com cores, medidas, materiais e fundamentos específicos, incluindo pedidos de terreiro, conjuntos de iniciação e obrigações, sempre em diálogo com o dirigente da casa.",
+  },
+  {
+    q: "Qual o prazo de produção?",
+    a: "Em média de 7 a 15 dias, dependendo dos materiais e da complexidade da peça. O prazo exato é combinado na conversa pelo WhatsApp.",
   },
   {
     q: "Vocês enviam para todo o Brasil?",
-    a: "Sim. Enviamos para todos os estados, com embalagem protegida e código de rastreio.",
+    a: "Sim. Enviamos para todos os estados, com embalagem protegida e código de rastreio informado assim que a peça é despachada.",
   },
   {
-    q: "Posso encomendar uma peça personalizada?",
-    a: "Sim. Trabalhamos com pedidos de terreiro, conjuntos de iniciação e obrigações, sempre em diálogo com o dirigente da casa.",
-  },
-  {
-    q: "Quais materiais são utilizados?",
-    a: "Miçangas, sementes, madeira, barro, fibras naturais, linho, palha, ferro e bronze envelhecido. Nada sintético sem necessidade.",
+    q: "Como funciona o pagamento?",
+    a: "O pagamento é combinado diretamente pelo WhatsApp: aceitamos PIX, transferência e cartão parcelado. A produção começa após a confirmação.",
   },
 ];
 
@@ -362,25 +396,109 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
-function FaqItem({ q, a }: { q: string; a: string }) {
+function Stars({ count }: { count: number }) {
   return (
-    <details className="group border-b border-border py-6">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-        <span className="font-display text-xl leading-snug md:text-2xl">{q}</span>
-        <Plus
-          size={18}
-          strokeWidth={1.25}
-          className="shrink-0 text-terracota transition-transform duration-500 group-open:rotate-45"
+    <span className="flex items-center gap-1" aria-label={`${count} de 5 estrelas`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star
+          key={i}
+          size={12}
+          strokeWidth={1}
+          className={i < count ? "fill-terracota text-terracota" : "text-border"}
         />
-      </summary>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">{a}</p>
-    </details>
+      ))}
+    </span>
+  );
+}
+
+type Review = (typeof REVIEWS)[number];
+
+function ReviewCard({ r }: { r: Review }) {
+  return (
+    <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-sm soft-card p-8 sm:w-[23rem]">
+      <Stars count={r.stars} />
+      <blockquote className="mt-6 flex-1 font-display text-lg leading-[1.6] italic">
+        “{r.text}”
+      </blockquote>
+      <figcaption className="mt-8 flex items-center gap-4 border-t border-border pt-5">
+        <img
+          src={r.photo}
+          alt={`Retrato de ${r.name}`}
+          width={512}
+          height={512}
+          loading="lazy"
+          className="h-11 w-11 rounded-full object-cover"
+        />
+        <span className="leading-tight">
+          <span className="block text-sm text-foreground">{r.name}</span>
+          <span className="eyebrow mt-1 block text-[0.58rem]">{r.place}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ReviewMarquee() {
+  return (
+    <div className="marquee-pause marquee-mask overflow-hidden">
+      <div className="marquee-track gap-8 py-2">
+        {[...REVIEWS, ...REVIEWS].map((r, i) => (
+          <ReviewCard key={`${r.name}-${i}`} r={r} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+  return (
+    <div className="border-b border-border">
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
+        >
+          <span className="font-display text-xl leading-snug md:text-2xl">{q}</span>
+          <Plus
+            size={18}
+            strokeWidth={1.25}
+            className={`shrink-0 text-terracota transition-transform duration-500 ${open ? "rotate-45" : ""}`}
+          />
+        </button>
+      </h3>
+      <div
+        className="grid transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{ gridTemplateRows: open ? "1fr" : "0fr", opacity: open ? 1 : 0 }}
+      >
+        <div className="overflow-hidden">
+          <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted-foreground">{a}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FloatingWhatsApp() {
+  return (
+    <a
+      href={WHATSAPP}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Falar no WhatsApp: +55 54 99639-5035"
+      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-3 rounded-full bg-bordo px-5 py-4 text-background shadow-[0_18px_40px_-16px_var(--bordo)] transition-colors duration-500 hover:bg-terracota"
+    >
+      <MessageCircle size={20} strokeWidth={1.4} />
+      <span className="hidden text-[0.62rem] uppercase tracking-[0.26em] sm:inline">WhatsApp</span>
+    </a>
   );
 }
 
 /* ---------------- page ---------------- */
 
 function Index() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
@@ -506,29 +624,16 @@ function Index() {
 
         {/* Avaliações */}
         <section id="avaliacoes" className="scroll-mt-24 border-t border-border bg-secondary/40">
-          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
-            <Reveal className="mb-16 max-w-2xl">
-              <span className="eyebrow">Avaliações</span>
-              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
-                Quem já recebeu a sua
-              </h2>
-            </Reveal>
-            <div className="grid gap-8 md:grid-cols-3">
-              {REVIEWS.map((r, i) => (
-                <Reveal key={r.name} delay={i * 120}>
-                  <figure className="flex h-full flex-col rounded-sm soft-card p-8">
-                    <span className="rule-gold" />
-                    <blockquote className="mt-6 font-display text-xl leading-[1.5] italic">
-                      “{r.text}”
-                    </blockquote>
-                    <figcaption className="mt-8 border-t border-border pt-5">
-                      <span className="block text-sm text-foreground">{r.name}</span>
-                      <span className="eyebrow mt-1 block text-[0.6rem]">{r.place}</span>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
+          <div className="py-24 md:py-36">
+            <div className="mx-auto mb-16 max-w-[1400px] px-6 md:px-14">
+              <Reveal className="max-w-2xl">
+                <span className="eyebrow">Avaliações</span>
+                <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
+                  Quem já recebeu nossas guias
+                </h2>
+              </Reveal>
             </div>
+            <ReviewMarquee />
           </div>
         </section>
 
@@ -546,8 +651,14 @@ function Index() {
               </Reveal>
               <Reveal className="md:col-span-8">
                 <div className="border-t border-border">
-                  {FAQ.map((f) => (
-                    <FaqItem key={f.q} q={f.q} a={f.a} />
+                  {FAQ.map((f, i) => (
+                    <FaqItem
+                      key={f.q}
+                      q={f.q}
+                      a={f.a}
+                      open={openFaq === i}
+                      onToggle={() => setOpenFaq(openFaq === i ? null : i)}
+                    />
                   ))}
                 </div>
               </Reveal>
@@ -585,14 +696,78 @@ function Index() {
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-10 md:px-14">
-          <div className="flex items-center gap-3">
-            <img src={logoImg} alt="" width={816} height={816} loading="lazy" className="h-8 w-8 object-contain" />
-            <span className="font-display text-lg uppercase tracking-[0.2em]">Oyalá</span>
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 md:grid-cols-3 md:px-14 md:py-20">
+          <div>
+            <div className="flex items-center gap-3">
+              <img
+                src={logoImg}
+                alt="Logo Guias Oyalá"
+                width={816}
+                height={816}
+                loading="lazy"
+                className="h-10 w-10 object-contain"
+              />
+              <span className="font-display text-xl uppercase tracking-[0.2em]">Guias Oyalá</span>
+            </div>
+            <span className="rule-gold mt-6" />
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Produzindo guias artesanais com respeito à ancestralidade.
+            </p>
           </div>
-          <span className="eyebrow">Artesanato de axé · Brasil</span>
+
+          <div>
+            <span className="eyebrow">Contato</span>
+            <ul className="mt-6 space-y-4">
+              <li>
+                <a
+                  href={WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-500 hover:text-bordo"
+                >
+                  <MessageCircle size={16} strokeWidth={1.3} className="text-terracota" />
+                  +55 54 99639-5035
+                </a>
+              </li>
+              <li>
+                <a
+                  href={INSTAGRAM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-500 hover:text-bordo"
+                >
+                  <Instagram size={16} strokeWidth={1.3} className="text-terracota" />
+                  @guiasoyala
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <span className="eyebrow">Navegação</span>
+            <ul className="mt-6 space-y-3">
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="text-sm text-muted-foreground transition-colors duration-500 hover:text-bordo"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-border">
+          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-8 md:px-14">
+            <span className="eyebrow">Artesanato de axé · Brasil</span>
+            <span className="eyebrow">© {new Date().getFullYear()} Guias Oyalá</span>
+          </div>
         </div>
       </footer>
+
+      <FloatingWhatsApp />
     </div>
   );
 }
