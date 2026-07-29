@@ -650,8 +650,14 @@ function Index() {
               </Reveal>
               <Reveal className="md:col-span-8">
                 <div className="border-t border-border">
-                  {FAQ.map((f) => (
-                    <FaqItem key={f.q} q={f.q} a={f.a} />
+                  {FAQ.map((f, i) => (
+                    <FaqItem
+                      key={f.q}
+                      q={f.q}
+                      a={f.a}
+                      open={openFaq === i}
+                      onToggle={() => setOpenFaq(openFaq === i ? null : i)}
+                    />
                   ))}
                 </div>
               </Reveal>
@@ -689,14 +695,78 @@ function Index() {
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-10 md:px-14">
-          <div className="flex items-center gap-3">
-            <img src={logoImg} alt="" width={816} height={816} loading="lazy" className="h-8 w-8 object-contain" />
-            <span className="font-display text-lg uppercase tracking-[0.2em]">Oyalá</span>
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 md:grid-cols-3 md:px-14 md:py-20">
+          <div>
+            <div className="flex items-center gap-3">
+              <img
+                src={logoImg}
+                alt="Logo Guias Oyalá"
+                width={816}
+                height={816}
+                loading="lazy"
+                className="h-10 w-10 object-contain"
+              />
+              <span className="font-display text-xl uppercase tracking-[0.2em]">Guias Oyalá</span>
+            </div>
+            <span className="rule-gold mt-6" />
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Produzindo guias artesanais com respeito à ancestralidade.
+            </p>
           </div>
-          <span className="eyebrow">Artesanato de axé · Brasil</span>
+
+          <div>
+            <span className="eyebrow">Contato</span>
+            <ul className="mt-6 space-y-4">
+              <li>
+                <a
+                  href={WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-500 hover:text-bordo"
+                >
+                  <MessageCircle size={16} strokeWidth={1.3} className="text-terracota" />
+                  +55 54 99639-5035
+                </a>
+              </li>
+              <li>
+                <a
+                  href={INSTAGRAM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-500 hover:text-bordo"
+                >
+                  <Instagram size={16} strokeWidth={1.3} className="text-terracota" />
+                  @guiasoyala
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <span className="eyebrow">Navegação</span>
+            <ul className="mt-6 space-y-3">
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="text-sm text-muted-foreground transition-colors duration-500 hover:text-bordo"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-border">
+          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-8 md:px-14">
+            <span className="eyebrow">Artesanato de axé · Brasil</span>
+            <span className="eyebrow">© {new Date().getFullYear()} Guias Oyalá</span>
+          </div>
         </div>
       </footer>
+
+      <FloatingWhatsApp />
     </div>
   );
 }
