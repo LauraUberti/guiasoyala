@@ -537,28 +537,7 @@ function Index() {
         </section>
 
         {/* Coleção */}
-        <section id="colecao" className="scroll-mt-24 border-t border-border">
-          <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
-            <Reveal className="mb-16 max-w-2xl">
-              <span className="eyebrow">Coleção</span>
-              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
-                Peças de fundamento
-              </h2>
-              <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                Uma seleção de guias e paramentas produzidas sob encomenda. O valor final varia
-                conforme materiais e medida.
-              </p>
-            </Reveal>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {PRODUCTS.map((p, i) => (
-                <Reveal key={p.id} delay={(i % 3) * 120}>
-                  <ProductCard product={p} />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Collection />
 
         {/* O ofício */}
         <section className="border-t border-border">
