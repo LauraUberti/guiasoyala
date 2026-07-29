@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Sparkles, MessageCircle, HandHeart, Package, Plus } from "lucide-react";
+import { Sparkles, MessageCircle, HandHeart, Package, Plus, Star, Instagram } from "lucide-react";
 import heroImg from "@/assets/hero-new.jpg";
 import logoImg from "@/assets/logo.png";
 import handsImg from "@/assets/hands.jpg";
@@ -12,8 +12,15 @@ import prodOxum from "@/assets/prod-oxum.jpg";
 import prodIansa from "@/assets/prod-iansa.jpg";
 import prodXango from "@/assets/prod-xango.jpg";
 import prodPretos from "@/assets/prod-pretos.jpg";
+import av1 from "@/assets/av-1.jpg";
+import av2 from "@/assets/av-2.jpg";
+import av3 from "@/assets/av-3.jpg";
+import av4 from "@/assets/av-4.jpg";
+import av5 from "@/assets/av-5.jpg";
+import av6 from "@/assets/av-6.jpg";
 
 const WHATSAPP = "https://wa.me/5554996395035";
+const INSTAGRAM = "https://instagram.com/guiasoyala";
 
 export const Route = createFileRoute("/")({
   head: () => ({
