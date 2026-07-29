@@ -300,39 +300,66 @@ const REVIEWS = [
     text: "Recebi minha guia de Oxum e me emocionei. Dá para sentir o cuidado em cada miçanga — o acabamento é impecável.",
     name: "Marina A.",
     place: "Porto Alegre, RS",
+    photo: av1,
+    stars: 5,
   },
   {
     text: "Atendimento respeitoso do início ao fim. Conversaram comigo sobre o fundamento antes de montar a peça.",
     name: "Pai Rodrigo de Ogum",
     place: "Caxias do Sul, RS",
+    photo: av2,
+    stars: 5,
   },
   {
     text: "Uso nas giras há mais de um ano e continua firme. Trabalho artesanal de altíssimo padrão.",
     name: "Juliana S.",
     place: "Curitiba, PR",
+    photo: av3,
+    stars: 5,
+  },
+  {
+    text: "Encomendei o conjunto de iniciação da minha filha de santo. Chegou no prazo, embalado com muito zelo.",
+    name: "Mãe Célia de Oxalá",
+    place: "Salvador, BA",
+    photo: av4,
+    stars: 5,
+  },
+  {
+    text: "Personalizamos as cores junto com o dirigente da casa. O resultado ficou exatamente como pedimos.",
+    name: "Diego M.",
+    place: "Florianópolis, SC",
+    photo: av5,
+    stars: 5,
+  },
+  {
+    text: "A qualidade das contas e a firmeza do fio se destacam. Já é a terceira guia que encomendo.",
+    name: "Ana Beatriz R.",
+    place: "Belo Horizonte, MG",
+    photo: av6,
+    stars: 4,
   },
 ];
 
 const FAQ = [
   {
-    q: "Como faço meu pedido?",
-    a: "Todo o atendimento é feito pelo WhatsApp. Você conta o orixá, o fundamento e a medida desejada, e montamos a peça sob encomenda.",
+    q: "As guias são produzidas manualmente?",
+    a: "Sim. Cada peça é montada à mão, miçanga por miçanga, na bancada — sem produção em série. Os nós e fechos são conferidos um a um antes do envio.",
   },
   {
-    q: "Qual é o prazo de produção?",
-    a: "Em média de 7 a 15 dias, dependendo dos materiais e da complexidade da peça. O prazo exato é combinado na conversa.",
+    q: "É possível personalizar?",
+    a: "Sim. Trabalhamos com cores, medidas, materiais e fundamentos específicos, incluindo pedidos de terreiro, conjuntos de iniciação e obrigações, sempre em diálogo com o dirigente da casa.",
+  },
+  {
+    q: "Qual o prazo de produção?",
+    a: "Em média de 7 a 15 dias, dependendo dos materiais e da complexidade da peça. O prazo exato é combinado na conversa pelo WhatsApp.",
   },
   {
     q: "Vocês enviam para todo o Brasil?",
-    a: "Sim. Enviamos para todos os estados, com embalagem protegida e código de rastreio.",
+    a: "Sim. Enviamos para todos os estados, com embalagem protegida e código de rastreio informado assim que a peça é despachada.",
   },
   {
-    q: "Posso encomendar uma peça personalizada?",
-    a: "Sim. Trabalhamos com pedidos de terreiro, conjuntos de iniciação e obrigações, sempre em diálogo com o dirigente da casa.",
-  },
-  {
-    q: "Quais materiais são utilizados?",
-    a: "Miçangas, sementes, madeira, barro, fibras naturais, linho, palha, ferro e bronze envelhecido. Nada sintético sem necessidade.",
+    q: "Como funciona o pagamento?",
+    a: "O pagamento é combinado diretamente pelo WhatsApp: aceitamos PIX, transferência e cartão parcelado. A produção começa após a confirmação.",
   },
 ];
 
