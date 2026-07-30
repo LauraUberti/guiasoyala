@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { CATEGORIES, PRODUCTS } from "@/data/catalog";
 
 // TODO: replace with your project URL once a project name or custom domain is set.
 const BASE_URL = "";
@@ -15,7 +16,20 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const entries: SitemapEntry[] = [{ path: "/", changefreq: "weekly", priority: "1.0" }];
+        const entries: SitemapEntry[] = [
+          { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/colecao", changefreq: "weekly", priority: "0.9" },
+          ...CATEGORIES.map((c) => ({
+            path: `/colecao/${c.id}`,
+            changefreq: "weekly" as const,
+            priority: "0.8",
+          })),
+          ...PRODUCTS.map((p) => ({
+            path: `/produto/${p.id}`,
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
+        ];
 
         const urls = entries.map((e) =>
           [
