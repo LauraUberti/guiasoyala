@@ -99,7 +99,7 @@ function ProdutoPage() {
             </div>
             {product.images.length > 1 && (
               <div className="mt-4 flex gap-4">
-                {product.images.map((src, i) => (
+                {product.images.map((src: string, i: number) => (
                   <button
                     key={src + i}
                     type="button"

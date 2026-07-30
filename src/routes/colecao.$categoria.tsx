@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { CATEGORIES, getCategory, productsOf } from "@/data/catalog";
+import { CATEGORIES, getCategory, productsOf, type Subcategory } from "@/data/catalog";
 import { ProductGrid, Reveal, SiteLayout } from "@/components/site";
 
 export const Route = createFileRoute("/colecao/$categoria")({
@@ -122,7 +122,7 @@ function CategoriaPage() {
               aria-label="Subcategorias"
               className="-mx-6 mb-14 flex snap-x gap-3 overflow-x-auto px-6 pb-2 md:mx-0 md:flex-wrap md:px-0"
             >
-              {subs.map((s) => {
+              {subs.map((s: Subcategory) => {
                 const isActive = s.id === active;
                 return (
                   <button
