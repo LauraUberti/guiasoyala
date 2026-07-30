@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ColecaoIndexRouteImport } from './routes/colecao.index'
+import { Route as ProdutoProdutoIdRouteImport } from './routes/produto.$produtoId'
+import { Route as ColecaoCategoriaRouteImport } from './routes/colecao.$categoria'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -22,31 +25,74 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ColecaoIndexRoute = ColecaoIndexRouteImport.update({
+  id: '/colecao/',
+  path: '/colecao/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoProdutoIdRoute = ProdutoProdutoIdRouteImport.update({
+  id: '/produto/$produtoId',
+  path: '/produto/$produtoId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColecaoCategoriaRoute = ColecaoCategoriaRouteImport.update({
+  id: '/colecao/$categoria',
+  path: '/colecao/$categoria',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/colecao/$categoria': typeof ColecaoCategoriaRoute
+  '/produto/$produtoId': typeof ProdutoProdutoIdRoute
+  '/colecao/': typeof ColecaoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/colecao/$categoria': typeof ColecaoCategoriaRoute
+  '/produto/$produtoId': typeof ProdutoProdutoIdRoute
+  '/colecao': typeof ColecaoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/colecao/$categoria': typeof ColecaoCategoriaRoute
+  '/produto/$produtoId': typeof ProdutoProdutoIdRoute
+  '/colecao/': typeof ColecaoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/sitemap.xml'
+    | '/colecao/$categoria'
+    | '/produto/$produtoId'
+    | '/colecao/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/sitemap.xml'
+    | '/colecao/$categoria'
+    | '/produto/$produtoId'
+    | '/colecao'
+  id:
+    | '__root__'
+    | '/'
+    | '/sitemap.xml'
+    | '/colecao/$categoria'
+    | '/produto/$produtoId'
+    | '/colecao/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ColecaoCategoriaRoute: typeof ColecaoCategoriaRoute
+  ProdutoProdutoIdRoute: typeof ProdutoProdutoIdRoute
+  ColecaoIndexRoute: typeof ColecaoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +111,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/colecao/': {
+      id: '/colecao/'
+      path: '/colecao'
+      fullPath: '/colecao/'
+      preLoaderRoute: typeof ColecaoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produto/$produtoId': {
+      id: '/produto/$produtoId'
+      path: '/produto/$produtoId'
+      fullPath: '/produto/$produtoId'
+      preLoaderRoute: typeof ProdutoProdutoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colecao/$categoria': {
+      id: '/colecao/$categoria'
+      path: '/colecao/$categoria'
+      fullPath: '/colecao/$categoria'
+      preLoaderRoute: typeof ColecaoCategoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ColecaoCategoriaRoute: ColecaoCategoriaRoute,
+  ProdutoProdutoIdRoute: ProdutoProdutoIdRoute,
+  ColecaoIndexRoute: ColecaoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
