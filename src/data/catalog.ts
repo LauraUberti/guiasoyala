@@ -4,164 +4,76 @@ import prodOxum from "@/assets/prod-oxum.jpg";
 import prodIansa from "@/assets/prod-iansa.jpg";
 import prodXango from "@/assets/prod-xango.jpg";
 import prodPretos from "@/assets/prod-pretos.jpg";
+import essenceImg from "@/assets/essence.jpg";
+import handsImg from "@/assets/hands.jpg";
+import stillLifeImg from "@/assets/still-life.jpg";
+import textureImg from "@/assets/texture.jpg";
 
 export type Product = {
   id: string;
   name: string;
+  category: CategorySlug;
+  subcategory?: string;
   desc: string;
+  longDesc: string;
   price: string;
-  img: string;
+  images: string[];
+  materials: string[];
+  productionTime: string;
+  notes: string;
+  available: boolean;
 };
 
-export type Subcategory = {
-  id: string;
-  label: string;
-  products: Product[];
-};
+export type Subcategory = { id: string; label: string };
+
+export type CategorySlug = "umbanda" | "pombagiras" | "exus" | "orixas";
 
 export type Category = {
-  id: string;
+  id: CategorySlug;
   label: string;
   eyebrow: string;
   intro: string;
-  /** Sem subcategorias: liste os produtos direto em `products`. */
+  cover: string;
   subcategories?: Subcategory[];
-  products?: Product[];
 };
+
+const DEFAULT_TIME = "7 a 15 dias úteis, contados após a confirmação do pedido.";
+const DEFAULT_NOTES =
+  "Peça artesanal: pequenas variações de tom e tamanho das contas fazem parte do trabalho manual. Medida, cores e fundamento podem ser combinados pelo WhatsApp.";
 
 /**
  * Catálogo — para adicionar produtos, categorias ou subcategorias,
- * basta editar este arquivo. O layout se adapta sozinho.
+ * basta editar este arquivo. As páginas se adaptam sozinhas.
  */
-export const CATALOG: Category[] = [
+export const CATEGORIES: Category[] = [
   {
     id: "umbanda",
     label: "Umbanda",
     eyebrow: "Coleção · Umbanda",
     intro:
       "Guias montadas para as linhas de trabalho da Umbanda, respeitando a firmeza e o fundamento de cada falange.",
+    cover: essenceImg,
     subcategories: [
-      {
-        id: "caboclos",
-        label: "Caboclos",
-        products: [
-          {
-            id: "caboclo-mata",
-            name: "Guia de Caboclo da Mata",
-            desc: "Miçangas verdes leitosas com sementes naturais e fio de algodão cru.",
-            price: "a partir de R$ 280",
-            img: prodOxossi,
-          },
-          {
-            id: "caboclo-pena",
-            name: "Guia de Caboclo Pena Branca",
-            desc: "Contas cristal e verde-musgo, acabamento em madeira entalhada.",
-            price: "a partir de R$ 300",
-            img: prodIansa,
-          },
-        ],
-      },
-      {
-        id: "pretos-velhos",
-        label: "Pretos Velhos",
-        products: [
-          {
-            id: "pv-classica",
-            name: "Guia de Preto Velho",
-            desc: "Contas pretas e brancas opacas com miçangas de madeira clara.",
-            price: "a partir de R$ 220",
-            img: prodPretos,
-          },
-          {
-            id: "pv-rosario",
-            name: "Rosário de Preto Velho",
-            desc: "Sementes de lágrima-de-nossa-senhora e cruz de madeira envelhecida.",
-            price: "a partir de R$ 260",
-            img: prodOgum,
-          },
-        ],
-      },
-      {
-        id: "eres",
-        label: "Erês",
-        products: [
-          {
-            id: "ere-doce",
-            name: "Guia de Erê",
-            desc: "Miçangas leves em tons claros, fio macio e fecho reforçado.",
-            price: "a partir de R$ 190",
-            img: prodXango,
-          },
-          {
-            id: "ere-colorida",
-            name: "Guia de Erê Colorida",
-            desc: "Contas alternadas em rosa, azul e branco leitoso, montagem delicada.",
-            price: "a partir de R$ 210",
-            img: prodOxum,
-          },
-        ],
-      },
+      { id: "caboclos", label: "Caboclos" },
+      { id: "pretos-velhos", label: "Pretos Velhos" },
+      { id: "eres", label: "Erês" },
     ],
   },
   {
-    id: "pombagira",
-    label: "Pombagira",
-    eyebrow: "Coleção · Pombagira",
+    id: "pombagiras",
+    label: "Pombagiras",
+    eyebrow: "Coleção · Pombagiras",
     intro:
       "Peças de firmeza para as senhoras da encruzilhada, montadas com contas vermelhas, pretas e detalhes em bronze.",
-    products: [
-      {
-        id: "pombagira-rainha",
-        name: "Guia de Pombagira Rainha",
-        desc: "Contas vermelhas translúcidas com fecho de bronze envelhecido.",
-        price: "a partir de R$ 290",
-        img: prodIansa,
-      },
-      {
-        id: "pombagira-cigana",
-        name: "Guia de Pombagira Cigana",
-        desc: "Miçangas dourado-palha e vermelho, com pequenas argolas de metal.",
-        price: "a partir de R$ 310",
-        img: prodOxum,
-      },
-      {
-        id: "pombagira-braja",
-        name: "Brajá de Pombagira",
-        desc: "Pulseira de contas vermelhas e pretas, fio reforçado para o giro.",
-        price: "a partir de R$ 240",
-        img: prodXango,
-      },
-    ],
+    cover: handsImg,
   },
   {
-    id: "exu",
-    label: "Exu",
-    eyebrow: "Coleção · Exu",
+    id: "exus",
+    label: "Exus",
+    eyebrow: "Coleção · Exus",
     intro:
       "Guias firmes, de acabamento robusto, pensadas para o trabalho de rua e para a força do compadre.",
-    products: [
-      {
-        id: "exu-tranca",
-        name: "Guia de Exu Tranca-Ruas",
-        desc: "Contas pretas e vermelhas foscas, nós conferidos um a um.",
-        price: "a partir de R$ 260",
-        img: prodPretos,
-      },
-      {
-        id: "exu-sete",
-        name: "Guia de Exu das Sete Encruzilhadas",
-        desc: "Miçangas pretas com detalhes em ferro forjado à mão.",
-        price: "a partir de R$ 280",
-        img: prodOgum,
-      },
-      {
-        id: "exu-veludo",
-        name: "Brajá de Exu",
-        desc: "Contas de vidro escuro alternadas com sementes naturais.",
-        price: "a partir de R$ 230",
-        img: prodXango,
-      },
-    ],
+    cover: textureImg,
   },
   {
     id: "orixas",
@@ -169,137 +81,359 @@ export const CATALOG: Category[] = [
     eyebrow: "Coleção · Orixás",
     intro:
       "Cada orixá com sua cor, sua conta e seu fundamento. Selecione o orixá para ver as peças disponíveis.",
+    cover: stillLifeImg,
     subcategories: [
-      {
-        id: "bara",
-        label: "Bará",
-        products: [
-          {
-            id: "bara-1",
-            name: "Guia de Bará",
-            desc: "Contas vermelhas e pretas em fio duplo, acabamento firme.",
-            price: "a partir de R$ 270",
-            img: prodPretos,
-          },
-        ],
-      },
-      {
-        id: "ogum",
-        label: "Ogum",
-        products: [
-          {
-            id: "ogum-1",
-            name: "Guia de Ogum",
-            desc: "Contas azul-aço com pequenos fechos de ferro forjado à mão.",
-            price: "a partir de R$ 240",
-            img: prodOgum,
-          },
-        ],
-      },
-      {
-        id: "oya",
-        label: "Oyá",
-        products: [
-          {
-            id: "oya-1",
-            name: "Guia de Oyá",
-            desc: "Contas terracota e búzios, firmeza avermelhada de pemba e barro.",
-            price: "a partir de R$ 300",
-            img: prodIansa,
-          },
-        ],
-      },
-      {
-        id: "xango",
-        label: "Xangô",
-        products: [
-          {
-            id: "xango-1",
-            name: "Brajá de Xangô",
-            desc: "Pulseira de contas vermelhas e brancas, fios reforçados para o giro.",
-            price: "a partir de R$ 260",
-            img: prodXango,
-          },
-        ],
-      },
-      {
-        id: "oxum",
-        label: "Oxum",
-        products: [
-          {
-            id: "oxum-1",
-            name: "Guia de Oxum",
-            desc: "Miçangas em tom mel e sementes naturais, acabamento em bronze envelhecido.",
-            price: "a partir de R$ 320",
-            img: prodOxum,
-          },
-        ],
-      },
-      {
-        id: "ode",
-        label: "Odé / Oxóssi",
-        products: [
-          {
-            id: "ode-1",
-            name: "Guia de Odé",
-            desc: "Miçangas verdes e contas de madeira entalhada em fio de algodão cru.",
-            price: "a partir de R$ 280",
-            img: prodOxossi,
-          },
-        ],
-      },
-      {
-        id: "otim",
-        label: "Otim",
-        products: [
-          {
-            id: "otim-1",
-            name: "Guia de Otim",
-            desc: "Contas verde-água com detalhes em madeira clara e búzios pequenos.",
-            price: "a partir de R$ 290",
-            img: prodOxossi,
-          },
-        ],
-      },
-      {
-        id: "iemanja",
-        label: "Iemanjá",
-        products: [
-          {
-            id: "iemanja-1",
-            name: "Guia de Iemanjá",
-            desc: "Contas cristal e leitosas com búzios selecionados um a um.",
-            price: "a partir de R$ 310",
-            img: prodOxum,
-          },
-        ],
-      },
-      {
-        id: "oxala",
-        label: "Oxalá",
-        products: [
-          {
-            id: "oxala-1",
-            name: "Guia de Oxalá",
-            desc: "Contas brancas foscas em fio de algodão cru, montagem serena.",
-            price: "a partir de R$ 250",
-            img: prodPretos,
-          },
-        ],
-      },
-      {
-        id: "ossanha",
-        label: "Ossanha",
-        products: [
-          {
-            id: "ossanha-1",
-            name: "Guia de Ossanha",
-            desc: "Miçangas verdes escuras com sementes e fibras naturais.",
-            price: "a partir de R$ 285",
-            img: prodOxossi,
-          },
-        ],
-      },
+      { id: "bara", label: "Bará" },
+      { id: "ogum", label: "Ogum" },
+      { id: "oya", label: "Oyá" },
+      { id: "xango", label: "Xangô" },
+      { id: "oxum", label: "Oxum" },
+      { id: "ode", label: "Odé / Oxóssi" },
+      { id: "otim", label: "Otim" },
+      { id: "iemanja", label: "Iemanjá" },
+      { id: "oxala", label: "Oxalá" },
+      { id: "ossanha", label: "Ossanha" },
     ],
   },
 ];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: "caboclo-mata",
+    name: "Guia de Caboclo da Mata",
+    category: "umbanda",
+    subcategory: "caboclos",
+    desc: "Miçangas verdes leitosas com sementes naturais e fio de algodão cru.",
+    longDesc:
+      "Montada para as falanges de mata, esta guia alterna miçangas verdes leitosas com sementes colhidas e secas naturalmente. O fio de algodão cru é encerado à mão, garantindo firmeza para o giro sem perder a leveza no pescoço.",
+    price: "a partir de R$ 280",
+    images: [prodOxossi, essenceImg, textureImg],
+    materials: ["Miçanga de vidro leitoso", "Sementes naturais", "Fio de algodão encerado", "Fecho de madeira"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "caboclo-pena",
+    name: "Guia de Caboclo Pena Branca",
+    category: "umbanda",
+    subcategory: "caboclos",
+    desc: "Contas cristal e verde-musgo, acabamento em madeira entalhada.",
+    longDesc:
+      "Contas cristal e verde-musgo se alternam em ritmo constante, fechando com peças de madeira entalhada à mão. Uma guia de presença serena, indicada para trabalhos de cura e limpeza.",
+    price: "a partir de R$ 300",
+    images: [prodIansa, handsImg, textureImg],
+    materials: ["Conta cristal", "Miçanga verde-musgo", "Madeira entalhada", "Fio reforçado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "pv-classica",
+    name: "Guia de Preto Velho",
+    category: "umbanda",
+    subcategory: "pretos-velhos",
+    desc: "Contas pretas e brancas opacas com miçangas de madeira clara.",
+    longDesc:
+      "A alternância entre preto e branco opaco marca o fundamento dos vovôs e vovós. Miçangas de madeira clara quebram o ritmo e trazem o cheiro de bancada e paciência ao conjunto.",
+    price: "a partir de R$ 220",
+    images: [prodPretos, essenceImg, stillLifeImg],
+    materials: ["Conta preta opaca", "Conta branca opaca", "Miçanga de madeira clara", "Fio de algodão"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "pv-rosario",
+    name: "Rosário de Preto Velho",
+    category: "umbanda",
+    subcategory: "pretos-velhos",
+    desc: "Sementes de lágrima-de-nossa-senhora e cruz de madeira envelhecida.",
+    longDesc:
+      "Rosário montado com sementes de lágrima-de-nossa-senhora selecionadas uma a uma, fechando em cruz de madeira envelhecida. Peça de oração e de assentamento.",
+    price: "a partir de R$ 260",
+    images: [prodOgum, handsImg, essenceImg],
+    materials: ["Semente lágrima-de-nossa-senhora", "Madeira envelhecida", "Fio encerado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "ere-doce",
+    name: "Guia de Erê",
+    category: "umbanda",
+    subcategory: "eres",
+    desc: "Miçangas leves em tons claros, fio macio e fecho reforçado.",
+    longDesc:
+      "Guia leve, pensada para o corpo pequeno e para o giro alegre dos erês. Fio macio ao toque e fecho reforçado, para aguentar a brincadeira sem arrebentar.",
+    price: "a partir de R$ 190",
+    images: [prodXango, textureImg, essenceImg],
+    materials: ["Miçanga leve de vidro", "Fio macio de nylon", "Fecho metálico reforçado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "ere-colorida",
+    name: "Guia de Erê Colorida",
+    category: "umbanda",
+    subcategory: "eres",
+    desc: "Contas alternadas em rosa, azul e branco leitoso, montagem delicada.",
+    longDesc:
+      "Rosa, azul e branco leitoso em montagem delicada e regular. Uma guia que traduz a doçura da linha sem perder a firmeza do fundamento.",
+    price: "a partir de R$ 210",
+    images: [prodOxum, essenceImg, handsImg],
+    materials: ["Miçanga rosa", "Miçanga azul", "Conta branca leitosa", "Fio de algodão"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "pombagira-rainha",
+    name: "Guia de Pombagira Rainha",
+    category: "pombagiras",
+    desc: "Contas vermelhas translúcidas com fecho de bronze envelhecido.",
+    longDesc:
+      "Contas vermelhas translúcidas que ganham profundidade na luz da vela, fechando em bronze envelhecido. Peça de coroa, para as senhoras que reinam na encruzilhada.",
+    price: "a partir de R$ 290",
+    images: [prodIansa, textureImg, stillLifeImg],
+    materials: ["Conta vermelha translúcida", "Bronze envelhecido", "Fio encerado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "pombagira-cigana",
+    name: "Guia de Pombagira Cigana",
+    category: "pombagiras",
+    desc: "Miçangas dourado-palha e vermelho, com pequenas argolas de metal.",
+    longDesc:
+      "Dourado-palha e vermelho se alternam com pequenas argolas de metal que tilintam de leve no movimento. Montagem pensada para o giro cigano.",
+    price: "a partir de R$ 310",
+    images: [prodOxum, handsImg, textureImg],
+    materials: ["Miçanga dourado-palha", "Conta vermelha", "Argolas de metal", "Fio reforçado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "pombagira-braja",
+    name: "Brajá de Pombagira",
+    category: "pombagiras",
+    desc: "Pulseira de contas vermelhas e pretas, fio reforçado para o giro.",
+    longDesc:
+      "Brajá de pulso em contas vermelhas e pretas, montado em fio duplo reforçado. Discreto no dia a dia, firme na hora do trabalho.",
+    price: "a partir de R$ 240",
+    images: [prodXango, essenceImg, textureImg],
+    materials: ["Conta vermelha", "Conta preta", "Fio duplo reforçado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "exu-tranca",
+    name: "Guia de Exu Tranca-Ruas",
+    category: "exus",
+    desc: "Contas pretas e vermelhas foscas, nós conferidos um a um.",
+    longDesc:
+      "Contas pretas e vermelhas foscas em montagem cerrada, com nós conferidos um a um. Guia de rua, feita para trabalho pesado e uso constante.",
+    price: "a partir de R$ 260",
+    images: [prodPretos, textureImg, handsImg],
+    materials: ["Conta preta fosca", "Conta vermelha fosca", "Fio encerado reforçado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "exu-sete",
+    name: "Guia de Exu das Sete Encruzilhadas",
+    category: "exus",
+    desc: "Miçangas pretas com detalhes em ferro forjado à mão.",
+    longDesc:
+      "Miçangas pretas pontuadas por peças de ferro forjado à mão, uma para cada encruzilhada. Peso e presença no pescoço, como pede o fundamento.",
+    price: "a partir de R$ 280",
+    images: [prodOgum, textureImg, stillLifeImg],
+    materials: ["Miçanga preta", "Ferro forjado à mão", "Fio de algodão encerado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "exu-veludo",
+    name: "Brajá de Exu",
+    category: "exus",
+    desc: "Contas de vidro escuro alternadas com sementes naturais.",
+    longDesc:
+      "Vidro escuro e sementes naturais alternados em brajá de pulso. Acabamento discreto para quem carrega o fundamento no corpo todos os dias.",
+    price: "a partir de R$ 230",
+    images: [prodXango, handsImg, essenceImg],
+    materials: ["Conta de vidro escuro", "Sementes naturais", "Fio duplo"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "bara-1",
+    name: "Guia de Bará",
+    category: "orixas",
+    subcategory: "bara",
+    desc: "Contas vermelhas e pretas em fio duplo, acabamento firme.",
+    longDesc:
+      "Vermelho e preto em fio duplo, montagem firme e regular. Guia de abertura de caminhos, montada respeitando o assentamento da casa.",
+    price: "a partir de R$ 270",
+    images: [prodPretos, textureImg, handsImg],
+    materials: ["Conta vermelha", "Conta preta", "Fio duplo encerado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "ogum-1",
+    name: "Guia de Ogum",
+    category: "orixas",
+    subcategory: "ogum",
+    desc: "Contas azul-aço com pequenos fechos de ferro forjado à mão.",
+    longDesc:
+      "Azul-aço profundo com pequenos fechos de ferro forjado à mão. A guia do guerreiro, montada para durar anos de caminhada.",
+    price: "a partir de R$ 240",
+    images: [prodOgum, textureImg, essenceImg],
+    materials: ["Conta azul-aço", "Ferro forjado", "Fio reforçado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "oya-1",
+    name: "Guia de Oyá",
+    category: "orixas",
+    subcategory: "oya",
+    desc: "Contas terracota e búzios, firmeza avermelhada de pemba e barro.",
+    longDesc:
+      "Terracota e búzios selecionados compõem a firmeza avermelhada de pemba e barro. Peça de vento e movimento, com acabamento cuidadoso nas pontas.",
+    price: "a partir de R$ 300",
+    images: [prodIansa, stillLifeImg, handsImg],
+    materials: ["Conta terracota", "Búzios naturais", "Fio de algodão encerado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "xango-1",
+    name: "Brajá de Xangô",
+    category: "orixas",
+    subcategory: "xango",
+    desc: "Pulseira de contas vermelhas e brancas, fios reforçados para o giro.",
+    longDesc:
+      "Brajá em vermelho e branco, com fios reforçados para aguentar o giro. Montagem regular, do jeito que a justiça pede.",
+    price: "a partir de R$ 260",
+    images: [prodXango, essenceImg, textureImg],
+    materials: ["Conta vermelha", "Conta branca", "Fio duplo reforçado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "oxum-1",
+    name: "Guia de Oxum",
+    category: "orixas",
+    subcategory: "oxum",
+    desc: "Miçangas em tom mel e sementes naturais, acabamento em bronze envelhecido.",
+    longDesc:
+      "Tom mel translúcido com sementes naturais e acabamento em bronze envelhecido. Uma guia de doçura e riqueza, delicada sem ser frágil.",
+    price: "a partir de R$ 320",
+    images: [prodOxum, essenceImg, stillLifeImg],
+    materials: ["Miçanga tom mel", "Sementes naturais", "Bronze envelhecido"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "ode-1",
+    name: "Guia de Odé",
+    category: "orixas",
+    subcategory: "ode",
+    desc: "Miçangas verdes e contas de madeira entalhada em fio de algodão cru.",
+    longDesc:
+      "Verde de mata e madeira entalhada em fio de algodão cru. A guia do caçador, leve para a caminhada e firme no fundamento.",
+    price: "a partir de R$ 280",
+    images: [prodOxossi, handsImg, textureImg],
+    materials: ["Miçanga verde", "Madeira entalhada", "Fio de algodão cru"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "otim-1",
+    name: "Guia de Otim",
+    category: "orixas",
+    subcategory: "otim",
+    desc: "Contas verde-água com detalhes em madeira clara e búzios pequenos.",
+    longDesc:
+      "Verde-água com madeira clara e búzios pequenos, montagem alternada e serena. Peça de mata e de água doce.",
+    price: "a partir de R$ 290",
+    images: [prodOxossi, essenceImg, stillLifeImg],
+    materials: ["Conta verde-água", "Madeira clara", "Búzios pequenos"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "iemanja-1",
+    name: "Guia de Iemanjá",
+    category: "orixas",
+    subcategory: "iemanja",
+    desc: "Contas cristal e leitosas com búzios selecionados um a um.",
+    longDesc:
+      "Cristal e branco leitoso com búzios selecionados um a um. A guia do mar, montada em ritmo longo e regular.",
+    price: "a partir de R$ 310",
+    images: [prodOxum, stillLifeImg, textureImg],
+    materials: ["Conta cristal", "Conta branca leitosa", "Búzios selecionados"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "oxala-1",
+    name: "Guia de Oxalá",
+    category: "orixas",
+    subcategory: "oxala",
+    desc: "Contas brancas foscas em fio de algodão cru, montagem serena.",
+    longDesc:
+      "Branco fosco em fio de algodão cru, montagem serena e silenciosa. A guia do pai, feita com calma do começo ao fim.",
+    price: "a partir de R$ 250",
+    images: [prodPretos, essenceImg, handsImg],
+    materials: ["Conta branca fosca", "Fio de algodão cru"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "ossanha-1",
+    name: "Guia de Ossanha",
+    category: "orixas",
+    subcategory: "ossanha",
+    desc: "Miçangas verdes escuras com sementes e fibras naturais.",
+    longDesc:
+      "Verde escuro de folha com sementes e fibras naturais trançadas à mão. Peça de ervas e de cura, com textura viva ao toque.",
+    price: "a partir de R$ 285",
+    images: [prodOxossi, textureImg, handsImg],
+    materials: ["Miçanga verde escura", "Sementes", "Fibras naturais"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+];
+
+export function getCategory(slug: string) {
+  return CATEGORIES.find((c) => c.id === slug);
+}
+
+export function getProduct(id: string) {
+  return PRODUCTS.find((p) => p.id === id);
+}
+
+export function productsOf(category: string, subcategory?: string) {
+  return PRODUCTS.filter(
+    (p) => p.category === category && (!subcategory || p.subcategory === subcategory),
+  );
+}
