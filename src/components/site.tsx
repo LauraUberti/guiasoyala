@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MessageCircle, Instagram, Star } from "lucide-react";
-import logoImg from "@/assets/logo.png";
+import logoNova from "@/assets/logoNova.png";
 import type { Product } from "@/data/catalog";
 
 export const WHATSAPP = "https://wa.me/5554996395035";
@@ -144,7 +144,7 @@ export function Header() {
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-4 md:px-14">
         <Link to="/" className="flex shrink-0 items-center gap-3">
           <img
-            src={logoImg}
+            src={logoNova}
             alt="Logo Guias Oyalá"
             width={816}
             height={816}
@@ -152,21 +152,14 @@ export function Header() {
           />
           <span className="leading-tight">
             <span className="block font-display text-lg uppercase tracking-[0.22em]">Oyalá</span>
-            <span className="eyebrow hidden text-[0.55rem] sm:block">Guias de fundamento</span>
+            <span className="eyebrow hidden text-[0.55rem] sm:block">Luz que Cria</span>
+            <span className="eyebrow hidden text-[0.55rem] sm:block">Axé que Guias</span>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex">{items}</nav>
 
-        <div className="flex items-center gap-3">
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden shrink-0 rounded-sm border border-border px-5 py-3 text-[0.62rem] uppercase tracking-[0.26em] text-foreground transition-colors duration-500 hover:border-terracota hover:text-bordo sm:inline-flex"
-          >
-            WhatsApp
-          </a>
+     <div className="flex items-center gap-3">
           <button
             type="button"
             aria-expanded={open}
@@ -205,7 +198,7 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-3">
             <img
-              src={logoImg}
+              src={logoNova}
               alt="Logo Guias Oyalá"
               width={816}
               height={816}

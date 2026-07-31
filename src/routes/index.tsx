@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Sparkles, MessageCircle, HandHeart, Package, Plus } from "lucide-react";
 import heroImg from "@/assets/hero-new.jpg";
 import handsImg from "@/assets/hands.jpg";
-import stillLifeImg from "@/assets/still-life.jpg";
 import essenceImg from "@/assets/essence.jpg";
 import av1 from "@/assets/av-1.jpg";
 import av2 from "@/assets/av-2.jpg";
@@ -209,6 +208,34 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
     </div>
   );
 }
+const MARQUEE_WORDS = [
+  "Guias Oyalá",
+  "Feitas à mão",
+  "Fundamento",
+  "Axé",
+  "Respeito",
+  "Exclusividade",
+];
+
+function MarqueeBanner() {
+  return (
+    <div className="marquee-mask overflow-hidden border-y border-border bg-palha py-6">
+      <div className="marquee-track gap-10">
+        {[...Array(2)].flatMap((_, rep) =>
+          MARQUEE_WORDS.map((word, i) => (
+            <span
+              key={`${rep}-${word}-${i}`}
+              className="flex shrink-0 items-center gap-10 font-display text-2xl uppercase tracking-[0.15em] text-terracota md:text-3xl"
+            >
+              {word}
+              <span className="text-bordo">✦</span>
+            </span>
+          )),
+        )}
+      </div>
+    </div>
+  );
+}
 
 /* ---------------- página ---------------- */
 
@@ -219,10 +246,10 @@ function Index() {
     <SiteLayout>
       <HeroSection />
 
-      {/* Essência */}
+     {/* Essência */}
       <section className="border-t border-border">
-        <div className="grid md:grid-cols-2">
-          <div className="flex items-center px-6 py-24 md:order-1 md:px-16 md:py-36">
+        <div className="grid items-center md:grid-cols-2">
+          <div className="flex items-center px-6 py-16 md:order-1 md:px-16 md:py-20">
             <Reveal className="max-w-md">
               <span className="eyebrow">Nossa essência</span>
               <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.8rem]">
@@ -231,28 +258,33 @@ function Index() {
                 em cada detalhe
               </h2>
               <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-                Cada guia é produzida manualmente, respeitando fundamentos, simbolismos e tradições.
-                Não produzimos apenas acessórios. Produzimos peças carregadas de significado, beleza
-                e respeito às religiões de matriz africana.
+                Cada guia é produzida manualmente, respeitando fundamentos, simbolismos e tradições. </p>
+              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+                Não produzimos apenas guias, produzimos A SUA guia, com todo amor, axé e respeito pelos seus!</p>
+              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+                Venha conversar conosco pelo WhatsApp, traga a essência que deseja e vamos juntos criar a peça que vai te acompanhar em sua caminhada espiritual.
               </p>
               <span className="rule-gold mt-10" />
             </Reveal>
           </div>
-          <img
-            src={essenceImg}
-            alt="Guia artesanal de contas repousando sobre tecido de linho cru"
-            width={1200}
-            height={1504}
-            loading="lazy"
-            className="h-full w-full object-cover md:order-2"
-          />
+          <div className="h-[280px] w-full overflow-hidden md:order-2 md:h-[420px]">
+            <img
+              src={essenceImg}
+              alt="Mãos montando guia artesanal com miçangas sobre esteira de palha"
+              width={1200}
+              height={2181}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
       {/* Destaque da coleção */}
+      {/* Destaque da coleção */}
       <section id="colecao" className="scroll-mt-24 border-t border-border">
-        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
-          <Reveal className="mb-16 max-w-2xl">
+        <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-14 md:py-24">
+          <Reveal className="mb-10 max-w-2xl">
             <span className="eyebrow">Coleção</span>
             <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
               Conheça nossa coleção
@@ -282,8 +314,8 @@ function Index() {
           <img
             src={handsImg}
             alt="Mãos enfiando miçangas em um fio de algodão sobre bancada de madeira"
-            width={1200}
-            height={1504}
+            width={1000}
+            height={1104}
             loading="lazy"
             className="h-full w-full object-cover"
           />
@@ -382,16 +414,9 @@ function Index() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="relative border-t border-border">
-        <img
-          src={stillLifeImg}
-          alt="Vela branca, cumbuca de barro e folhas verdes sobre pano de linho"
-          width={1408}
-          height={1008}
-          loading="lazy"
-          className="h-64 w-full object-cover md:h-[26rem]"
-        />
+        <MarqueeBanner />
+
         <div className="mx-auto max-w-[1400px] px-6 py-24 text-center md:px-14 md:py-32">
           <Reveal>
             <span className="eyebrow">Encomendas</span>

@@ -4,7 +4,7 @@ import { Reveal } from "@/components/site";
 
 export function CategoryCards() {
   return (
-    <div className="grid gap-8 sm:grid-cols-2">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {CATEGORIES.map((c, i) => {
         const count = PRODUCTS.filter((p) => p.category === c.id).length;
         return (
@@ -24,11 +24,11 @@ export function CategoryCards() {
                   className="aspect-[16/11] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
                 />
               </div>
-              <div className="flex flex-1 flex-col p-8 md:p-10">
+              <div className="flex flex-1 flex-col p-6 md:p-7">
                 <span className="eyebrow text-terracota">
                   {count} {count === 1 ? "peça" : "peças"}
                 </span>
-                <h3 className="mt-4 font-display text-3xl leading-tight md:text-[2.2rem]">{c.label}</h3>
+                <h3 className="mt-4 font-display text-2xl leading-tight md:text-[1.7rem]">{c.label}</h3>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{c.intro}</p>
                 <span className="mt-8 inline-flex items-center gap-3 text-[0.62rem] uppercase tracking-[0.26em] text-bordo">
                   Ver linha

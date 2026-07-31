@@ -1,13 +1,24 @@
 import prodOxossi from "@/assets/prod-oxossi.jpg";
 import prodOgum from "@/assets/prod-ogum.jpg";
 import prodOxum from "@/assets/prod-oxum.jpg";
-import prodIansa from "@/assets/prod-iansa.jpg";
+import padilhaAlmas1 from "@/assets/Padilha/padilhaAlmas1.jpeg";
+import padilhaAlmas2 from "@/assets/Padilha/padilhaAlmas2.jpeg";
+import padilhaAlmas3 from "@/assets/Padilha/padilhaAlmas3.jpeg";
 import prodXango from "@/assets/prod-xango.jpg";
 import prodPretos from "@/assets/prod-pretos.jpg";
 import essenceImg from "@/assets/essence.jpg";
 import handsImg from "@/assets/hands.jpg";
 import stillLifeImg from "@/assets/still-life.jpg";
 import textureImg from "@/assets/texture.jpg";
+import Padilha7fios1 from "@/assets/Padilha/Padilha7fios1.jpeg";
+import Padilha7fios2 from "@/assets/Padilha/Padilha7fios2.jpeg";
+import Padilha7fios3 from "@/assets/Padilha/Padilha7fios3.jpeg";
+import PgdaPraia3fios1 from "@/assets/Da-Praia/PgdaPraia3fios1.jpeg";
+import PgdaPraia3fios3 from "@/assets/Da-Praia/PgdaPraia3fios3.jpeg";
+import Navalha1 from "@/assets/NavalhaAlmas/Navalha1.jpeg";
+import Navalha2 from "@/assets/NavalhaAlmas/Navalha2.jpeg";
+import RosaVermelha1 from "@/assets/RosaVermelha/RosaVermelha1.jpeg";
+import RosaVermelha2 from "@/assets/RosaVermelha/RosaVermelha2.jpeg"; 
 
 export type Product = {
   id: string;
@@ -122,7 +133,7 @@ export const PRODUCTS: Product[] = [
     longDesc:
       "Contas cristal e verde-musgo se alternam em ritmo constante, fechando com peças de madeira entalhada à mão. Uma guia de presença serena, indicada para trabalhos de cura e limpeza.",
     price: "a partir de R$ 300",
-    images: [prodIansa, handsImg, textureImg],
+    images: [padilhaAlmas1, padilhaAlmas2, padilhaAlmas3],
     materials: ["Conta cristal", "Miçanga verde-musgo", "Madeira entalhada", "Fio reforçado"],
     productionTime: DEFAULT_TIME,
     notes: DEFAULT_NOTES,
@@ -190,46 +201,75 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "pombagira-rainha",
-    name: "Guia de Pombagira Rainha",
+    name: "Guia de Padilha das Almas - 1 fio",
     category: "pombagiras",
-    desc: "Contas vermelhas translúcidas com fecho de bronze envelhecido.",
+    desc: "Contas pretas e brancas, com pingente em cruz e entremeios de rosas resinadas",
     longDesc:
-      "Contas vermelhas translúcidas que ganham profundidade na luz da vela, fechando em bronze envelhecido. Peça de coroa, para as senhoras que reinam na encruzilhada.",
-    price: "a partir de R$ 290",
-    images: [prodIansa, textureImg, stillLifeImg],
-    materials: ["Conta vermelha translúcida", "Bronze envelhecido", "Fio encerado"],
+      "Guia de 1 para Maria Padilha das Almas, feita exatamente como solicitado.",
+    price: "a partir de R$ 100,00",
+    images: [padilhaAlmas1, padilhaAlmas2, padilhaAlmas3],
+    materials: ["Conta Pretas e Brancas em Cristal", "Pingente de Cruz com zirconias", "Entremeios de rosas resinadas","Fio encerado"],
     productionTime: DEFAULT_TIME,
     notes: DEFAULT_NOTES,
     available: true,
   },
   {
-    id: "pombagira-cigana",
-    name: "Guia de Pombagira Cigana",
+    id: "pombagira-padilha7fios",
+    name: "Guia de Padilha das Almas - 7 fios",
     category: "pombagiras",
-    desc: "Miçangas dourado-palha e vermelho, com pequenas argolas de metal.",
+    desc: "Contas pretas e brancas, com pingente em cruz, caveiras resinadas e entremeios hexagonais",
     longDesc:
-      "Dourado-palha e vermelho se alternam com pequenas argolas de metal que tilintam de leve no movimento. Montagem pensada para o giro cigano.",
+      "Guia de 7 fios trançada para Maria Padilha das Almas, feita exatamente como solicitado.",
+    price: "a partir de R$ 200,00",
+    images: [Padilha7fios1, Padilha7fios2, Padilha7fios3],
+    materials: ["Contas Pretas, Brancas e Transparentes em Cristal", "Pingente de Cruz com zirconias", "Caveiras pretas resinadas","Rosas Resinadas", "Fio encerado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+    {
+    id: "pombagira-navalhaalmas",
+    name: "Guia de Pombagira Maria Navalha das Almas - 3 fios",
+    category: "pombagiras",
+    desc: "Contas pretas e brancas, com pingentes de navalhas e cartas, rosas resinadas e entremeios em prata.",
+    longDesc:
+      "Guia de 3 fios para Pombagira Maria Navalha das Almas, feita exatamente como solicitado.",
+    price: "a partir de R$ 135,,00",
+    images: [Navalha1, Navalha2],
+    materials: ["Contas Pretas e Brancas em Cristal", "Pingentes de Navalha e Cartas", "Rosas pretas resinadas", "Fio encerado."],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+   {
+    id: "pombagira-dapraia",
+    name: "Guia de Pombagira da Praia - 3 fios",
+    category: "pombagiras",
+    desc: "Contas pretas e brancas, com pingente em cruz, caveiras resinadas e entremeios hexagonais",
+    longDesc:
+      "Guia de 3 fios trançada para Pombagira da Praia, feita exatamente como solicitado.",
+    price: "a partir de R$ 120,,00",
+    images: [PgdaPraia3fios1, PgdaPraia3fios3],
+    materials: ["Contas Pretas, Brancas e Transparentes em Cristal", "Pingente de Cruz com zirconias", "Caveiras pretas resinadas","Rosas Resinadas", "Fio encerado"],
+    productionTime: DEFAULT_TIME,
+    notes: DEFAULT_NOTES,
+    available: true,
+  },
+  {
+    id: "RosaVermelha",
+    name: "Guia de Pombagira Rosa Vermelha - 3 fios",
+    category: "pombagiras",
+    desc: "Contas vermelhas, pretas e douradas, com pingente de coração de dragão, rosas aveludadas e entremeios em prata.",
+    longDesc:
+      "Guia de 3 fios em gomos para Pombagira Rosa Vermelha, feita exatamente como solicitado.",
     price: "a partir de R$ 310",
-    images: [prodOxum, handsImg, textureImg],
-    materials: ["Miçanga dourado-palha", "Conta vermelha", "Argolas de metal", "Fio reforçado"],
+    images: [RosaVermelha1, RosaVermelha2],
+    materials: ["Contas vermelhas, pretas e douradas em Cristal", "Pingente de coração de dragão", "Entremeios de Rosas aveludadas", "Fio encerado"],
     productionTime: DEFAULT_TIME,
     notes: DEFAULT_NOTES,
     available: true,
   },
-  {
-    id: "pombagira-braja",
-    name: "Brajá de Pombagira",
-    category: "pombagiras",
-    desc: "Pulseira de contas vermelhas e pretas, fio reforçado para o giro.",
-    longDesc:
-      "Brajá de pulso em contas vermelhas e pretas, montado em fio duplo reforçado. Discreto no dia a dia, firme na hora do trabalho.",
-    price: "a partir de R$ 240",
-    images: [prodXango, essenceImg, textureImg],
-    materials: ["Conta vermelha", "Conta preta", "Fio duplo reforçado"],
-    productionTime: DEFAULT_TIME,
-    notes: DEFAULT_NOTES,
-    available: true,
-  },
+
   {
     id: "exu-tranca",
     name: "Guia de Exu Tranca-Ruas",
@@ -311,7 +351,7 @@ export const PRODUCTS: Product[] = [
     longDesc:
       "Terracota e búzios selecionados compõem a firmeza avermelhada de pemba e barro. Peça de vento e movimento, com acabamento cuidadoso nas pontas.",
     price: "a partir de R$ 300",
-    images: [prodIansa, stillLifeImg, handsImg],
+    images: [padilhaAlmas1, padilhaAlmas2, padilhaAlmas3],
     materials: ["Conta terracota", "Búzios naturais", "Fio de algodão encerado"],
     productionTime: DEFAULT_TIME,
     notes: DEFAULT_NOTES,
