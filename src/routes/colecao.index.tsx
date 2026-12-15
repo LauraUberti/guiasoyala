@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Reveal, SiteLayout } from "@/components/site";
+import { createFileRoute } from "@tanstack/react-router";
+import { Reveal, SectionDivider, SiteLayout } from "@/components/site";
 import { CategoryCards } from "@/components/category-cards";
 
 export const Route = createFileRoute("/colecao/")({
@@ -26,8 +26,8 @@ export const Route = createFileRoute("/colecao/")({
 function ColecaoIndex() {
   return (
     <SiteLayout>
-      <section className="border-b border-border pt-32 md:pt-40">
-        <div className="mx-auto max-w-[1400px] px-6 pb-16 md:px-14 md:pb-24">
+      <section className="bg-background pt-32 md:pt-40">
+        <div className="mx-auto max-w-[1400px] px-6 pb-24 md:px-14 md:pb-32">
           <Reveal className="max-w-2xl">
             <span className="eyebrow">Coleção</span>
             <h1 className="mt-6 font-display text-[2.4rem] leading-[1.08] md:text-[3.6rem]">
@@ -42,8 +42,9 @@ function ColecaoIndex() {
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-14 md:py-28">
+      <section className="relative bg-section">
+        <SectionDivider />
+        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-32">
           <CategoryCards />
         </div>
       </section>

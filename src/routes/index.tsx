@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Sparkles, MessageCircle, HandHeart, Package, Plus } from "lucide-react";
+import { Sparkles, MessageCircle, HandHeart, Package, Plus, ArrowRight } from "lucide-react";
 import heroImg from "@/assets/hero-new.jpg";
 import handsImg from "@/assets/hands.jpg";
 import essenceImg from "@/assets/essence.jpg";
@@ -11,7 +11,7 @@ import av4 from "@/assets/av-4.jpg";
 import av5 from "@/assets/av-5.jpg";
 import av6 from "@/assets/av-6.jpg";
 import { CategoryCards } from "@/components/category-cards";
-import { Reveal, SiteLayout, Stars, WhatsAppLink } from "@/components/site";
+import { Reveal, SectionDivider, SiteLayout, Stars, WhatsAppLink } from "@/components/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -57,7 +57,7 @@ function HeroSection() {
   }, []);
 
   return (
-    <section id="inicio" className="relative flex min-h-[100svh] items-center overflow-hidden">
+    <section id="inicio" className="relative flex min-h-[100svh] items-center overflow-hidden bg-background">
       <div className="absolute inset-0 overflow-hidden">
         <img
           src={heroImg}
@@ -67,7 +67,7 @@ function HeroSection() {
           className="veil-out h-[122%] w-full object-cover will-change-transform"
           style={{ transform: `translate3d(0, ${offset}px, 0)` }}
         />
-        <div className="absolute inset-0 bg-background/70" />
+        <div className="absolute inset-0 bg-background/78" />
         <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-background to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent" />
       </div>
@@ -95,11 +95,9 @@ function HeroSection() {
           style={{ animationDelay: "750ms" }}
         >
           <WhatsAppLink>Fazer um pedido</WhatsAppLink>
-          <Link
-            to="/colecao"
-            className="inline-flex items-center justify-center gap-3 rounded-sm border border-border px-9 py-4 text-[0.7rem] uppercase tracking-[0.28em] transition-colors duration-500 hover:border-terracota hover:text-bordo"
-          >
+          <Link to="/colecao" className="site-button site-button-secondary">
             Conhecer a coleção
+            <ArrowRight size={17} strokeWidth={1.6} />
           </Link>
         </div>
       </div>
@@ -144,7 +142,7 @@ type Review = (typeof REVIEWS)[number];
 
 function ReviewCard({ r }: { r: Review }) {
   return (
-    <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-sm soft-card p-8 sm:w-[23rem]">
+    <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-2xl soft-card p-8 sm:w-[23rem]">
       <Stars count={r.stars} />
       <blockquote className="mt-6 flex-1 font-display text-lg leading-[1.6] italic">
         “{r.text}”
@@ -156,7 +154,7 @@ function ReviewCard({ r }: { r: Review }) {
           width={512}
           height={512}
           loading="lazy"
-          className="h-11 w-11 rounded-full object-cover"
+          className="h-11 w-11 rounded-full object-cover ring-1 ring-gold/40"
         />
         <span className="leading-tight">
           <span className="block text-sm text-foreground">{r.name}</span>
@@ -187,13 +185,13 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
           type="button"
           onClick={onToggle}
           aria-expanded={open}
-          className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
+          className="flex w-full cursor-pointer items-center justify-between gap-6 py-7 text-left"
         >
           <span className="font-display text-xl leading-snug md:text-2xl">{q}</span>
           <Plus
             size={18}
             strokeWidth={1.25}
-            className={`shrink-0 text-terracota transition-transform duration-500 ${open ? "rotate-45" : ""}`}
+            className={`shrink-0 text-gold transition-transform duration-500 ${open ? "rotate-45" : ""}`}
           />
         </button>
       </h3>
@@ -202,33 +200,31 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
         style={{ gridTemplateRows: open ? "1fr" : "0fr", opacity: open ? 1 : 0 }}
       >
         <div className="overflow-hidden">
-          <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted-foreground">{a}</p>
+          <p className="max-w-2xl pb-7 text-sm leading-relaxed text-muted-foreground">{a}</p>
         </div>
       </div>
     </div>
   );
 }
-const MARQUEE_WORDS = [
-  "Guias Oyalá",
-  "Feitas à mão",
-  "Fundamento",
-  "Axé",
-  "Respeito",
-  "Exclusividade",
-];
+
+const MARQUEE_WORDS = ["Guias Oyalá", "Feitas à mão", "Fundamento", "Axé", "Respeito", "Exclusividade"];
 
 function MarqueeBanner() {
   return (
-    <div className="marquee-mask overflow-hidden border-y border-border bg-palha py-6">
+    <div className="marquee-mask overflow-hidden border-y border-border bg-background py-7">
       <div className="marquee-track gap-10">
         {[...Array(2)].flatMap((_, rep) =>
           MARQUEE_WORDS.map((word, i) => (
             <span
               key={`${rep}-${word}-${i}`}
-              className="flex shrink-0 items-center gap-10 font-display text-2xl uppercase tracking-[0.15em] text-terracota md:text-3xl"
+              className="flex shrink-0 items-center gap-10 font-display text-2xl uppercase tracking-[0.15em] text-primary md:text-3xl"
             >
               {word}
-              <span className="text-bordo">✦</span>
+              <span aria-hidden="true" className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                <span className="h-2 w-2 rounded-full bg-gold" />
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+              </span>
             </span>
           )),
         )}
@@ -246,45 +242,48 @@ function Index() {
     <SiteLayout>
       <HeroSection />
 
-     {/* Essência */}
-      <section className="border-t border-border">
-        <div className="grid items-center md:grid-cols-2">
-          <div className="flex items-center px-6 py-16 md:order-1 md:px-16 md:py-20">
-            <Reveal className="max-w-md">
-              <span className="eyebrow">Nossa essência</span>
-              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.8rem]">
-                Ancestralidade
-                <br />
-                em cada detalhe
-              </h2>
-              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-                Cada guia é produzida manualmente, respeitando fundamentos, simbolismos e tradições. </p>
-              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-                Não produzimos apenas guias, produzimos A SUA guia, com todo amor, axé e respeito pelos seus!</p>
-              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-                Venha conversar conosco pelo WhatsApp, traga a essência que deseja e vamos juntos criar a peça que vai te acompanhar em sua caminhada espiritual.
-              </p>
-              <span className="rule-gold mt-10" />
-            </Reveal>
-          </div>
-          <div className="h-[280px] w-full overflow-hidden md:order-2 md:h-[420px]">
-            <img
-              src={essenceImg}
-              alt="Mãos montando guia artesanal com miçangas sobre esteira de palha"
-              width={1200}
-              height={2181}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
+      {/* Essência */}
+      <section className="relative bg-section">
+        <SectionDivider />
+        <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-20 md:px-14 md:py-36">
+          <Reveal className="max-w-lg md:order-1">
+            <span className="eyebrow">Nossa essência</span>
+            <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.8rem]">
+              Ancestralidade
+              <br />
+              em cada detalhe
+            </h2>
+            <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+              Cada guia é produzida manualmente, respeitando fundamentos, simbolismos e tradições.
+            </p>
+            <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+              Não produzimos apenas guias, produzimos A SUA guia, com todo amor, axé e respeito pelos seus!
+            </p>
+            <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+              Venha conversar conosco pelo WhatsApp, traga a essência que deseja e vamos juntos criar a peça que vai te acompanhar em sua caminhada espiritual.
+            </p>
+            <span className="rule-gold mt-10" />
+          </Reveal>
+          <Reveal className="md:order-2">
+            <div className="overflow-hidden rounded-2xl shadow-[0_24px_60px_-36px_var(--foreground)]">
+              <img
+                src={essenceImg}
+                alt="Mãos montando guia artesanal com miçangas sobre esteira de palha"
+                width={1200}
+                height={2181}
+                loading="lazy"
+                className="h-64 w-full object-cover sm:h-80 md:aspect-[4/3] md:h-auto"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Destaque da coleção */}
-      {/* Destaque da coleção */}
-      <section id="colecao" className="scroll-mt-24 border-t border-border">
-        <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-14 md:py-24">
-          <Reveal className="mb-10 max-w-2xl">
+      <section id="colecao" className="relative scroll-mt-24 bg-background">
+        <SectionDivider />
+        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
+          <Reveal className="mb-12 max-w-2xl">
             <span className="eyebrow">Coleção</span>
             <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.9rem]">
               Conheça nossa coleção
@@ -298,54 +297,56 @@ function Index() {
           <CategoryCards />
 
           <Reveal className="mt-16">
-            <Link
-              to="/colecao"
-              className="inline-flex items-center justify-center gap-3 rounded-sm border border-border px-9 py-4 text-[0.7rem] uppercase tracking-[0.28em] transition-colors duration-500 hover:border-terracota hover:text-bordo"
-            >
+            <Link to="/colecao" className="site-button site-button-secondary">
               Ver a coleção completa
+              <ArrowRight size={17} strokeWidth={1.6} />
             </Link>
           </Reveal>
         </div>
       </section>
 
       {/* O ofício */}
-      <section className="border-t border-border">
-        <div className="grid md:grid-cols-2">
-          <img
-            src={handsImg}
-            alt="Mãos enfiando miçangas em um fio de algodão sobre bancada de madeira"
-            width={1000}
-            height={1104}
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-          <div className="flex items-center px-6 py-24 md:px-16 md:py-36">
-            <Reveal className="max-w-md">
-              <span className="eyebrow">O ofício</span>
-              <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.6rem]">
-                Feito uma a uma,
-                <br />
-                na bancada
-              </h2>
-              <dl className="mt-12 space-y-8">
-                {[
-                  { t: "Matéria natural", d: "Miçangas, sementes, madeira, barro, ferro e bronze envelhecido." },
-                  { t: "Sob encomenda", d: "Cada peça é conversada antes de nascer: orixá, fundamento, medida e cor." },
-                  { t: "Acabamento firme", d: "Fios reforçados e nós conferidos um a um, para durar anos de uso e giras." },
-                ].map((item) => (
-                  <div key={item.t} className="border-t border-border pt-5">
-                    <dt className="text-sm tracking-wide text-foreground">{item.t}</dt>
-                    <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.d}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          </div>
+      <section className="relative bg-section">
+        <SectionDivider />
+        <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-20 md:px-14 md:py-36">
+          <Reveal>
+            <div className="overflow-hidden rounded-2xl shadow-[0_24px_60px_-36px_var(--foreground)]">
+              <img
+                src={handsImg}
+                alt="Mãos enfiando miçangas em um fio de algodão sobre bancada de madeira"
+                width={1000}
+                height={1104}
+                loading="lazy"
+                className="h-64 w-full object-cover sm:h-80 md:aspect-[4/3] md:h-auto"
+              />
+            </div>
+          </Reveal>
+          <Reveal className="max-w-lg">
+            <span className="eyebrow">O ofício</span>
+            <h2 className="mt-6 font-display text-3xl leading-tight md:text-[2.6rem]">
+              Feito uma a uma,
+              <br />
+              na bancada
+            </h2>
+            <dl className="mt-12 space-y-8">
+              {[
+                { t: "Matéria natural", d: "Miçangas, sementes, madeira, barro, ferro e bronze envelhecido." },
+                { t: "Sob encomenda", d: "Cada peça é conversada antes de nascer: orixá, fundamento, medida e cor." },
+                { t: "Acabamento firme", d: "Fios reforçados e nós conferidos um a um, para durar anos de uso e giras." },
+              ].map((item) => (
+                <div key={item.t} className="border-t border-border pt-5">
+                  <dt className="text-sm tracking-wide text-foreground">{item.t}</dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.d}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </section>
 
       {/* Como comprar */}
-      <section id="como-comprar" className="scroll-mt-24 border-t border-border">
+      <section id="como-comprar" className="relative scroll-mt-24 bg-background">
+        <SectionDivider />
         <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
           <Reveal className="mb-16 max-w-2xl">
             <span className="eyebrow">Como comprar</span>
@@ -357,10 +358,10 @@ function Index() {
             {STEPS.map((step, i) => (
               <Reveal key={step.n} delay={i * 120}>
                 <li className="group flex flex-col">
-                  <span className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-full border border-border text-terracota transition-colors duration-500 group-hover:border-terracota">
+                  <span className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-section text-gold transition-transform duration-300 group-hover:-translate-y-1">
                     <step.Icon size={26} strokeWidth={1.25} />
                   </span>
-                  <span className="font-display text-sm text-terracota">{step.n}</span>
+                  <span className="font-display text-sm text-primary">{step.n}</span>
                   <h3 className="mt-4 font-display text-xl leading-snug">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
                 </li>
@@ -371,7 +372,8 @@ function Index() {
       </section>
 
       {/* Avaliações */}
-      <section id="avaliacoes" className="scroll-mt-24 border-t border-border bg-secondary/40">
+      <section id="avaliacoes" className="relative scroll-mt-24 bg-section">
+        <SectionDivider />
         <div className="py-24 md:py-36">
           <div className="mx-auto mb-16 max-w-[1400px] px-6 md:px-14">
             <Reveal className="max-w-2xl">
@@ -386,7 +388,8 @@ function Index() {
       </section>
 
       {/* Dúvidas */}
-      <section id="duvidas" className="scroll-mt-24 border-t border-border">
+      <section id="duvidas" className="relative scroll-mt-24 bg-background">
+        <SectionDivider />
         <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-14 md:py-36">
           <div className="grid gap-12 md:grid-cols-12">
             <Reveal className="md:col-span-4">
@@ -414,10 +417,10 @@ function Index() {
         </div>
       </section>
 
-      <section className="relative border-t border-border">
+      <section className="relative bg-section">
+        <SectionDivider />
         <MarqueeBanner />
-
-        <div className="mx-auto max-w-[1400px] px-6 py-24 text-center md:px-14 md:py-32">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 text-center md:px-14 md:py-36">
           <Reveal>
             <span className="eyebrow">Encomendas</span>
             <h2 className="mx-auto mt-6 max-w-2xl font-display text-3xl leading-tight md:text-[3rem]">
@@ -429,7 +432,7 @@ function Index() {
             </p>
             <div className="mt-12 flex flex-wrap justify-center gap-4">
               <WhatsAppLink>Fazer um pedido</WhatsAppLink>
-              <WhatsAppLink variant="ghost">Tirar uma dúvida</WhatsAppLink>
+              <WhatsAppLink variant="secondary">Tirar uma dúvida</WhatsAppLink>
             </div>
           </Reveal>
         </div>
